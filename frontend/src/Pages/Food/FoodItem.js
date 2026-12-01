@@ -788,32 +788,16 @@ function FoodItem() {
                                                 <label className="form-label fw-semibold">
                                                     Unit <span className="text-danger">*</span>
                                                 </label>
-
-                                                <select
-                                                    className="form-select"
+ <input
+                                                    type="text"
+                                                    className="form-control"
                                                     name="unit"
                                                     value={formData.unit}
                                                     onChange={handleChange}
+                                                    placeholder="Enter unit"
                                                     required
-                                                >
-                                                    <option value="">
-                                                        Select Unit
-                                                    </option>
-                                                    <option value="Pcs (Min. Order 5)">Pcs (Min. Order 5)</option>
-                                                    <option value="10 Pcs">10pcs</option>
-                                                    <option value="Single (5pcs)">Single (5pcs)</option>
-                                                    <option value="Double Double (10pcs)">Double (10pcs)</option>
-                                                    <option value="Triple (20pcs)">Triple (20pcs)</option>
-                                                    <option value="Family (30pcs)">Family (30pcs)</option>
-                                                    <option value="Big Family (50pcs)">Big Family (50pcs)</option>
-                                                    <option value="Small">Small</option>
-                                                    <option value="Medium">Medium</option>
-                                                    <option value="Large">Large</option>
-                                                    <option value="XL Party">XL Party</option>
-                                                    <option value="Big">Big</option>
-                                                    <option value="6`">6`</option>
-                                                    <option value="8`">8`</option>
-                                                </select>
+                                                />
+                                               
                                             </div>
 
                                             {/* Minimum Stock */}
