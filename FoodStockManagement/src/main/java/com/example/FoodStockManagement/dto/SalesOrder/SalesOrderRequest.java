@@ -11,6 +11,7 @@ public record SalesOrderRequest(
     LocalDateTime orderDate,
     LocalDateTime collectionDate,
     BigDecimal depositAmount,
+    BigDecimal discountAmount,
     String notes,
     List<SalesOrderDetailRequest> items
 ) {

@@ -19,7 +19,8 @@ public record SalesOrderResponse(
     BigDecimal balanceAmount,
     String notes,
     LocalDateTime createdAt,
-    List<SalesOrderDetailResponse> items
+    List<SalesOrderDetailResponse> items,
+    BigDecimal discountAmount
 ) {
     public record SalesOrderDetailResponse(
         Integer salesOrderDetailId,

@@ -112,6 +112,7 @@ public class SalesOrderService {
                 ? BigDecimal.ZERO
                 : request.depositAmount();
 
+
         if (depositAmount.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException(
                     "Deposit amount cannot be negative.");
@@ -121,7 +122,20 @@ public class SalesOrderService {
             throw new IllegalArgumentException(
                     "Deposit amount cannot exceed total amount.");
         }
+      BigDecimal discountAmount = request.discountAmount() == null
+                ? BigDecimal.ZERO
+                : request.discountAmount();
 
+        if (discountAmount.compareTo(BigDecimal.ZERO) < 0) {
+                throw new IllegalArgumentException(
+                        "Discount amount cannot be negative.");
+                }
+
+        if (discountAmount.compareTo(totalAmount) > 0) {
+                throw new IllegalArgumentException(
+                        "Discount amount cannot exceed total amount.");
+                }
+                
         String paymentStatus;
 
         if (depositAmount.compareTo(BigDecimal.ZERO) == 0) {
@@ -144,6 +158,7 @@ public class SalesOrderService {
         salesOrder.setOrderStatus("PENDING");
         salesOrder.setPaymentStatus(paymentStatus);
         salesOrder.setDepositAmount(depositAmount);
+        salesOrder.setDiscountAmount(discountAmount);
         salesOrder.setTotalAmount(totalAmount);
         salesOrder.setNotes(request.notes());
 
@@ -238,6 +253,11 @@ public class SalesOrderService {
                 ? BigDecimal.ZERO
                 : order.getDepositAmount();
 
+                
+        BigDecimal discountAmount = order.getDiscountAmount() == null
+                ? BigDecimal.ZERO
+                : order.getDiscountAmount();
+
         BigDecimal additionalPayments = salesPaymentRepository.sumPaymentAmountBySalesOrderId(
                 order.getSalesOrderId());
 
@@ -248,7 +268,7 @@ public class SalesOrderService {
         BigDecimal totalPaid = depositAmount.add(additionalPayments);
 
         BigDecimal balanceAmount = order.getTotalAmount()
-                .subtract(totalPaid);
+                .subtract(totalPaid).subtract(discountAmount);
 
         return new SalesOrderResponse(
                 order.getSalesOrderId(),
@@ -265,7 +285,8 @@ public class SalesOrderService {
                 balanceAmount,
                 order.getNotes(),
                 order.getCreatedAt(),
-                itemResponses);
+                itemResponses,
+                order.getDiscountAmount());
     }
 
     @Transactional(readOnly = true)

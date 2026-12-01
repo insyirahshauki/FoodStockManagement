@@ -17,6 +17,7 @@ const NewSales = () => {
     const [orderDate, setOrderDate] = useState("");
     const [collectionDate, setCollectionDate] = useState("");
     const [depositAmount, setDepositAmount] = useState("0");
+    const [discountAmount, setDiscountAmount] = useState("0");
     const [notes, setNotes] = useState("");
     const [items, setItems] = useState([
         { foodItemId: "", quantity: 1 }
@@ -78,7 +79,8 @@ const NewSales = () => {
     );
 
     const deposit = Number(depositAmount || 0);
-    const balanceAmount = totalAmount - deposit;
+    const discount = Number(discountAmount || 0);
+    const balanceAmount = totalAmount - deposit - discount;
 
     const paymentStatus =
         deposit === 0
@@ -118,6 +120,7 @@ const NewSales = () => {
         setCollectionDate("");
         setOrderDate("");
         setDepositAmount("0");
+        setDiscountAmount("0");
         setNotes("");
         setItems([{ foodItemId: "", quantity: 1 }]);
     };
@@ -169,6 +172,7 @@ const NewSales = () => {
             collectionDate: collectionDate || null,
             orderDate: orderDate || null,
             depositAmount: deposit,
+            discountAmount: discount,
             notes: notes.trim(),
             items: items.map(item => ({
                 foodItemId: Number(item.foodItemId),
@@ -485,7 +489,21 @@ const NewSales = () => {
                                                 onChange={e => setDepositAmount(e.target.value)}
                                             />
                                         </div>
+         <div className="mb-3">
+                                            <label className="form-label">
+                                                Discount Amount (RM)
+                                            </label>
 
+                                            <input
+                                                type="number"
+                                                className="form-control"
+                                                min="0"
+                                                max={totalAmount}
+                                                step="0.01"
+                                                value={discountAmount}
+                                                onChange={e => setDiscountAmount(e.target.value)}
+                                            />
+                                        </div>
                                         <div className="d-flex justify-content-between mb-3">
                                             <span>Balance</span>
                                             <strong className={balanceAmount < 0 ? "text-danger" : ""}>

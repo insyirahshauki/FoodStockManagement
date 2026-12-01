@@ -114,7 +114,7 @@ const SalesHistory = () => {
                 await SalesService.getSalesOrderById(
                     order.salesOrderId
                 );
-
+            console.log("Selected Order:", response);
             setSelectedOrder(response);
 
             await loadPaymentHistory(order.salesOrderId);
@@ -462,6 +462,12 @@ const SalesHistory = () => {
             render: (row) => currency(row.depositAmount)
         },
         {
+            key: "discountAmount",
+            label: "Discount",
+            align: "right",
+            render: (row) => currency(row.discountAmount)
+        },
+        {
             key: "balanceAmount",
             label: "Balance",
             align: "right",
@@ -553,7 +559,9 @@ const SalesHistory = () => {
                                         {currency(
                                             orders.reduce(
                                                 (sum, order) =>
-                                                    sum + Number(order.totalAmount || 0),
+                                                    sum + Number(order.totalAmount || 0) -
+                                                Number(order.discountAmount || 0) -
+                                                Number(order.balanceAmount || 0),
                                                 0
                                             )
                                         )}
@@ -731,6 +739,10 @@ const SalesHistory = () => {
                                             <span>Total Amount</span>
                                             <strong>{currency(selectedOrder.totalAmount)}</strong>
                                         </div>
+                                        <div className="d-flex justify-content-between mb-2">
+                                            <span>Discount Amount</span>
+                                            <span className="text-danger"> - {currency(selectedOrder.discountAmount)}</span>
+                                        </div>
 
                                         <div className="d-flex justify-content-between mb-2">
                                             <span>Initial Deposit</span>
@@ -757,7 +769,9 @@ const SalesHistory = () => {
                                             <strong>
                                                 {currency(
                                                     Number(selectedOrder.totalAmount || 0) -
-                                                    Number(selectedOrder.balanceAmount || 0)
+                                                    Number(selectedOrder.balanceAmount || 0) -
+                                                    Number(selectedOrder.discountAmount || 0)
+
                                                 )}
                                             </strong>
                                         </div>
