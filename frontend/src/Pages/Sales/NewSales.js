@@ -402,7 +402,7 @@ const NewSales = () => {
                                                                         key={food.foodItemId}
                                                                         value={food.foodItemId}
                                                                     >
-                                                                         {food.foodName}
+                                                                         {food.categoryName} - {food.foodName}
                                                                     </option>
                                                                 ))}
                                                             </select>

@@ -54,9 +54,9 @@ const StockBalance = () => {
             const keyword = search.toLowerCase();
 
             const matchesSearch =
-                (item.foodName || "").toLowerCase().includes(keyword) ;
-                //||
-                //(item.code || "").toLowerCase().includes(keyword);
+                (item.foodName || "").toLowerCase().includes(keyword)
+                ||
+                (item.categoryName || "").toLowerCase().includes(keyword);
 
             const matchesStatus =
                 statusFilter === "ALL" ||
@@ -108,9 +108,17 @@ const StockBalance = () => {
             key: "foodName",
             label: "Food Item",
             render: (row) => (
-                <span className="fw-semibold">
-                    {row.foodName}
-                </span>
+                // <span className="fw-semibold">
+                //    {row.categoryName} - {row.foodName}
+                // </span>
+                   <div>
+                    <div>
+                        {row.foodName}
+                    </div>
+                    <small className="text-muted">
+                        {row.categoryName}
+                    </small>
+                </div>
             )
         },
         {

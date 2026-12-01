@@ -50,7 +50,8 @@ function StockMovementReport() {
                 //item.code?.toLowerCase().includes(keyword) ||
                 item.foodName?.toLowerCase().includes(keyword) ||
                 item.batchNo?.toLowerCase().includes(keyword) ||
-                item.referenceNo?.toLowerCase().includes(keyword)
+                item.referenceNo?.toLowerCase().includes(keyword) ||
+                item.categoryName?.toLowerCase().includes(keyword)
             );
         }
 
@@ -111,9 +112,6 @@ function StockMovementReport() {
         .filter(x => x.transactionType === "OUT")
         .reduce((sum, x) => sum + Number(x.quantity || 0), 0);
 
-  
-
-
     const handleReset = () => {
         setFromDate("");
         setToDate("");
@@ -141,10 +139,10 @@ function StockMovementReport() {
             render: (row) => (
                 <div>
                     <strong>{row.foodName}</strong>
-                    {/* <br />
+                    <br />
                     <small className="text-muted">
-                        {row.code}
-                    </small> */}
+                        {row.categoryName}
+                    </small>
                 </div>
             )
         },

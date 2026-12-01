@@ -12,7 +12,8 @@ public record StockBalanceResponse(
     Integer minimumStock,
     Integer totalQuantity,
     String stockStatus,
-    List<BatchBalanceResponse> batches
+    List<BatchBalanceResponse> batches,
+    String categoryName
 ) {
     public record BatchBalanceResponse(
         Integer stockBatchId,

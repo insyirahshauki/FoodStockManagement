@@ -39,51 +39,62 @@ const StockBalanceReport = () => {
 
         return (
             (item.code || "").toLowerCase().includes(keyword) ||
-            (item.foodName || "").toLowerCase().includes(keyword)
+            (item.foodName || "").toLowerCase().includes(keyword) ||
+            (item.categoryName || "").toLowerCase().includes(keyword)
         );
     });
 
-const columns = [
-    // {
-    //     key: "code",
-    //     label: "Code",
-    //     render: (row) => (
-    //         <span className="fw-semibold">
-    //             {row.code}
-    //         </span>
-    //     )
-    // },
-    {
-        key: "foodName",
-        label: "Food Name"
-    },
-    {
-        key: "unit",
-        label: "Unit"
-    },
-    {
-        key: "currentStock",
-        label: "Current Stock",
-        align: "right",
-        render: (row) => (
-            <span className="fw-bold">
-                {row.currentStock}
-            </span>
-        )
-    },
-    {
-        key: "minimumStock",
-        label: "Minimum Stock",
-        align: "right"
-    },
-    {
-        key: "status",
-        label: "Status",
-        render: (row) => (
-            <StatusBadge status={row.status} />
-        )
-    }
-];
+    const columns = [
+        // {
+        //     key: "code",
+        //     label: "Code",
+        //     render: (row) => (
+        //         <span className="fw-semibold">
+        //             {row.code}
+        //         </span>
+        //     )
+        // }
+        {
+            key: "foodName",
+            label: "Food Name",
+            render: (row) => (
+                <div>
+                    <div>
+                        {row.foodName}
+                    </div>
+                    <small className="text-muted">
+                        {row.categoryName}
+                    </small>
+                </div>
+            )
+        },
+        {
+            key: "unit",
+            label: "Unit"
+        },
+        {
+            key: "currentStock",
+            label: "Current Stock",
+            align: "right",
+            render: (row) => (
+                <span className="fw-bold">
+                    {row.currentStock}
+                </span>
+            )
+        },
+        {
+            key: "minimumStock",
+            label: "Minimum Stock",
+            align: "right"
+        },
+        {
+            key: "status",
+            label: "Status",
+            render: (row) => (
+                <StatusBadge status={row.status} />
+            )
+        }
+    ];
 
     return (
         <div className="page-container">
@@ -167,15 +178,15 @@ const columns = [
 
                                 <div className="table-responsive">
 
-                                   
-<DataTable
-    columns={columns}
-    data={filteredData}
-    loading={loading}
-    rowKey="foodItemId"
-    defaultPageSize={10}
-    emptyMessage="No stock records found."
-/>
+
+                                    <DataTable
+                                        columns={columns}
+                                        data={filteredData}
+                                        loading={loading}
+                                        rowKey="foodItemId"
+                                        defaultPageSize={10}
+                                        emptyMessage="No stock records found."
+                                    />
 
 
                                 </div>

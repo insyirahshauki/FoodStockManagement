@@ -79,7 +79,8 @@ public class ExpiryManagementService {
                 batch.getQuantityReceived(),
                 batch.getQuantityRemaining(),
                 daysUntilExpiry,
-                status
+                status,
+                batch.getFoodItem().getCategory().getCategoryName()
         );
     }
 }

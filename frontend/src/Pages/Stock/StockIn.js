@@ -165,7 +165,7 @@ const StockIn = () => {
                                                     key={item.foodItemId}
                                                     value={item.foodItemId}
                                                 >
-                                                     {item.foodName}
+                                                    {item.categoryName} - {item.foodName}
                                                 </option>
                                             ))}
                                         </select>

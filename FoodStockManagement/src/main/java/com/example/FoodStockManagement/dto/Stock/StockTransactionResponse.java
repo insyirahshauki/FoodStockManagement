@@ -13,5 +13,6 @@ public record StockTransactionResponse(
     Integer quantity,
     String referenceNo,
     LocalDateTime transactionDate,
-    String notes
+    String notes,
+    String categoryName
 ) {}

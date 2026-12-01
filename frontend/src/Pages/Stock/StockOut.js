@@ -27,6 +27,7 @@ const StockOut = () => {
             setError("");
 
             const response = await StockService.getStockBalance();
+            console.log(response)
             setFoodItems(Array.isArray(response) ? response : []);
         } catch (err) {
             setError(err.message || "Failed to load stock balance.");
@@ -210,7 +211,7 @@ const StockOut = () => {
                                                         key={item.foodItemId}
                                                         value={item.foodItemId}
                                                     >
-                                                        {item.sku} - {item.foodName}
+                                                        {item.categoryName} - {item.foodName}
                                                     </option>
                                                 ))}
                                             </select>

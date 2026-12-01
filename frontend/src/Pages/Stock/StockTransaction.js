@@ -51,7 +51,7 @@ const StockTransaction = () => {
 
         const matchesSearch =
             (transaction.foodName || "").toLowerCase().includes(keyword) ||
-           // (transaction.code || "").toLowerCase().includes(keyword) ||
+            (transaction.categoryName || "").toLowerCase().includes(keyword) ||
             (transaction.batchNo || "").toLowerCase().includes(keyword) 
             // ||
             // (transaction.referenceNo || "").toLowerCase().includes(keyword)
@@ -102,11 +102,11 @@ const StockTransaction = () => {
             render: (row) => currencyDate(row.transactionDate)
         },
         // {
-        //     key: "referenceNo",
-        //     label: "Reference No.",
+        //     key: "categoryName",
+        //     label: "Category Name",
         //     render: (row) => (
         //         <span className="fw-semibold">
-        //             {row.referenceNo || "-"}
+        //             {row.categoryName || "-"}
         //         </span>
         //     )
         // },
@@ -116,7 +116,7 @@ const StockTransaction = () => {
             render: (row) => (
                 <div>
                     <div className="fw-semibold">
-                        {row.foodName}
+                        {row.categoryName} - {row.foodName}
                     </div>
 
               

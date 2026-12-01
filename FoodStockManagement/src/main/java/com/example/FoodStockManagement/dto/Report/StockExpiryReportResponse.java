@@ -12,5 +12,6 @@ public record StockExpiryReportResponse(
         LocalDate expiryDate,
         Integer quantityRemaining,
         String expiryStatus,
-        Long daysRemaining
+        Long daysRemaining,
+        String categoryName
 ) {}

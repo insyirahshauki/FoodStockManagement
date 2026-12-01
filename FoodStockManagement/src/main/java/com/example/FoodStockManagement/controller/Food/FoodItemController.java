@@ -4,6 +4,7 @@ import com.example.FoodStockManagement.dto.Food.FoodItemRequest;
 import com.example.FoodStockManagement.dto.Food.FoodItemResponse;
 import com.example.FoodStockManagement.service.Food.FoodItemService;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,11 +19,13 @@ import java.io.IOException;
 @CrossOrigin(origins = "*")
 public class FoodItemController {
 
-    private final FoodItemService service;
+    
+    @Autowired 
+    private FoodItemService service;
 
-    public FoodItemController(FoodItemService service) {
-        this.service = service;
-    }
+    // public FoodItemController(FoodItemService service) {
+    //     this.service = service;
+    // }
 
     @GetMapping
     public ResponseEntity<List<FoodItemResponse>> getAllFoodItems() {

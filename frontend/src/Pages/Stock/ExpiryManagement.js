@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { StockService } from "../../Services/StockService";
 import "./ExpiryManagement.css";
 import DataTable from "../../components/common/DataTable";
+
 const ExpiryManagement = () => {
     const [batches, setBatches] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -68,7 +69,7 @@ const ExpiryManagement = () => {
 
             const matchesSearch =
                 (batch.foodName || "").toLowerCase().includes(keyword) ||
-                (batch.sku || "").toLowerCase().includes(keyword) ||
+                (batch.categoryName || "").toLowerCase().includes(keyword) ||
                 (batch.batchNo || "").toLowerCase().includes(keyword);
 
             const matchesStatus =
@@ -155,11 +156,11 @@ const ExpiryManagement = () => {
             label: "Food Item",
             render: (row) => (
                 <div>
-                    <div className="expiry-food-name">
+                    <div>
                         {row.foodName}
                     </div>
                     <small className="text-muted">
-                        {row.sku}
+                        {row.categoryName}
                     </small>
                 </div>
             )

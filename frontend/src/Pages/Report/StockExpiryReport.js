@@ -56,7 +56,8 @@ function StockExpiryReport() {
             result = result.filter(item =>
                // item.code?.toLowerCase().includes(keyword) ||
                 item.foodName?.toLowerCase().includes(keyword) ||
-                item.batchNo?.toLowerCase().includes(keyword)
+                item.batchNo?.toLowerCase().includes(keyword) ||
+                item.categoryName?.toLowerCase().includes(keyword)
             );
         }
 
@@ -113,10 +114,13 @@ function StockExpiryReport() {
             key: "foodName",
             label: "Product",
             render: (row) => (
-                <div>
-                    <strong>{row.foodName}</strong>
-                    <br />
-                  
+                 <div>
+                    <div>
+                        {row.foodName}
+                    </div>
+                    <small className="text-muted">
+                        {row.categoryName}
+                    </small>
                 </div>
             )
         },

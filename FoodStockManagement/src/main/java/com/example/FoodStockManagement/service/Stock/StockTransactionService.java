@@ -48,7 +48,9 @@ public class StockTransactionService {
                 transaction.getQuantity(),
                 transaction.getReferenceNo(),
                 transaction.getTransactionDate(),
-                transaction.getNotes()
+                transaction.getNotes(),
+                foodItem.getCategory() != null ? foodItem.getCategory().getCategoryName()
+                : null
         );
     }
 }

@@ -11,24 +11,27 @@ import java.util.List;
 public interface ReportRepository extends JpaRepository<StockBatch, Integer> {
 
     @Query("""
-            SELECT
-                f.foodItemId,           
-                f.foodName,
-                f.unit,
-                COALESCE(SUM(b.quantityRemaining), 0),
-                f.minimumStock
-            FROM FoodItem f
-            LEFT JOIN StockBatch b
-                ON b.foodItem.foodItemId = f.foodItemId
-            WHERE f.isActive = true
-            GROUP BY
-                f.foodItemId,
-                f.foodName,
-                f.unit,
-                f.minimumStock
-            ORDER BY f.foodName
-            """)
-    List<Object[]> getStockBalanceReport();
+    SELECT
+        f.foodItemId,
+        f.foodName,
+        f.unit,
+        COALESCE(SUM(b.quantityRemaining), 0),
+        f.minimumStock,
+        c.categoryName
+    FROM FoodItem f
+    LEFT JOIN StockBatch b
+        ON b.foodItem.foodItemId = f.foodItemId
+    LEFT JOIN f.category c
+    WHERE f.isActive = true
+    GROUP BY
+        f.foodItemId,
+        f.foodName,
+        f.unit,
+        f.minimumStock,
+        c.categoryName
+    ORDER BY f.foodName
+    """)
+List<Object[]> getStockBalanceReport();
 
     @Query("""
             SELECT
@@ -40,10 +43,12 @@ public interface ReportRepository extends JpaRepository<StockBatch, Integer> {
                 b.batchNo,
                 t.quantity,
                 t.referenceNo,
-                t.notes
+                t.notes,
+                c.categoryName
             FROM StockTransaction t
             JOIN t.stockBatch b
             JOIN b.foodItem f
+            JOIN f.category c
             ORDER BY t.transactionDate DESC
             """)
     List<Object[]> getStockMovementReport();
@@ -56,9 +61,11 @@ public interface ReportRepository extends JpaRepository<StockBatch, Integer> {
                 f.unit,
                 b.batchNo,
                 b.expiryDate,
-                b.quantityRemaining
+                b.quantityRemaining,
+                C.categoryName
             FROM StockBatch b
             JOIN b.foodItem f
+            JOIN f.category C
             WHERE f.isActive = true
               AND b.quantityRemaining > 0
               AND b.expiryDate IS NOT NULL

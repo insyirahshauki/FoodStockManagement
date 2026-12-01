@@ -12,5 +12,6 @@ public record StockMovementReportResponse(
         String batchNo,
         Integer quantity,
         String referenceNo,
-        String notes
+        String notes,
+        String categoryName
 ) {}

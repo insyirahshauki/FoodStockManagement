@@ -6,5 +6,6 @@ public record StockBalanceReportResponse(
         String unit,
         Integer currentStock,
         Integer minimumStock,
-        String status
+        String status,
+        String categoryName
 ) {}

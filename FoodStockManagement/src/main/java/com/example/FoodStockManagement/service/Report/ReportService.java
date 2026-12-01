@@ -59,7 +59,8 @@ public class ReportService {
                             (String) row[2],
                             currentStock,
                             minimumStock,
-                            status);
+                            status,
+                            (String) row[5]);
                 })
                 .toList();
     }
@@ -79,7 +80,8 @@ public class ReportService {
                         (String) row[5],
                         ((Number) row[6]).intValue(),
                         (String) row[7],
-                        (String) row[8]))
+                        (String) row[8],
+                        (String) row[9]))
                 .toList();
     }
 
@@ -92,7 +94,7 @@ public class ReportService {
                 .stream()
                 .map(row -> {
 
-                    LocalDate expiryDate = (LocalDate) row[6];
+                    LocalDate expiryDate = (LocalDate) row[5];
 
                     long daysRemaining = ChronoUnit.DAYS.between(today, expiryDate);
 
@@ -118,7 +120,8 @@ public class ReportService {
                             expiryDate,
                             ((Number) row[6]).intValue(),
                             expiryStatus,
-                            daysRemaining);
+                            daysRemaining,
+                            (String) row[7]);
                 })
                 .toList();
     }

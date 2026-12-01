@@ -85,7 +85,10 @@ public class StockBalanceService {
                 item.getMinimumStock(),
                 totalQuantity,
                 stockStatus,
-                batchResponses
+                batchResponses,
+                item.getCategory() != null
+                ? item.getCategory().getCategoryName()
+                : null
             ));
         }
 

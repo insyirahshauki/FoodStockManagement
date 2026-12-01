@@ -270,7 +270,7 @@ const ExpiredStockAdjustment = () => {
                                                     key={batch.stockBatchId}
                                                     value={batch.stockBatchId}
                                                 >
-                                                    {batch.foodName} - {batch.batchNo}
+                                                    {batch.categoryName} - {batch.foodName} ({batch.batchNo})
                                                     {" | Remaining: "}
                                                     {batch.quantityRemaining}
                                                     {" | Expired: "}
