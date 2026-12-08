@@ -85,7 +85,7 @@ const NewSales = () => {
     const paymentStatus =
         deposit === 0
             ? "UNPAID"
-            : deposit === totalAmount
+            : deposit === totalAmount - discount
                 ? "PAID"
                 : "PARTIAL";
 

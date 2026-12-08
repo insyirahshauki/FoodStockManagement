@@ -38,7 +38,8 @@ public record DashboardResponse(
         String foodName,
         Integer quantityRemaining,
         LocalDate expiryDate,
-        String expiryStatus
+        String expiryStatus,
+        String category
     ) {}
 
     public record RecentTransaction(
@@ -48,13 +49,15 @@ public record DashboardResponse(
         String batchNo,
         Integer quantity,
         String referenceNo,
-        LocalDateTime transactionDate
+        LocalDateTime transactionDate,
+        String category
     ) {}
 
     public record BestSellingProduct(
         Integer foodItemId,
         String foodName,
         Long totalQuantitySold,
-        BigDecimal totalSales
+        BigDecimal totalSales,
+        String category
     ) {}
 }

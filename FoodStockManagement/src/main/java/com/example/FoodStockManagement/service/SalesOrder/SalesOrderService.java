@@ -140,7 +140,7 @@ public class SalesOrderService {
 
         if (depositAmount.compareTo(BigDecimal.ZERO) == 0) {
             paymentStatus = "UNPAID";
-        } else if (depositAmount.compareTo(totalAmount) == 0) {
+        } else if (depositAmount.compareTo(totalAmount.subtract(discountAmount)) == 0) {
             paymentStatus = "PAID";
         } else {
             paymentStatus = "PARTIAL";

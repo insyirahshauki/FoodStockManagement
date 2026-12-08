@@ -153,7 +153,7 @@ function Dashboard() {
             <h5 className="fw-bold mb-3">Sales Overview</h5>
 
             <div className="row g-3 mb-4">
-                <div className="col-12 col-md-4">
+                <div className="col-12 col-md-3">
                     <div className="card border-0 shadow-sm h-100">
                         <div className="card-body">
                             <p className="text-muted mb-1">Total Sales</p>
@@ -164,7 +164,7 @@ function Dashboard() {
                     </div>
                 </div>
 
-                <div className="col-12 col-md-4">
+                <div className="col-12 col-md-3">
                     <div className="card border-0 shadow-sm h-100">
                         <div className="card-body">
                             <p className="text-muted mb-1">Today's Sales</p>
@@ -175,7 +175,7 @@ function Dashboard() {
                     </div>
                 </div>
 
-                <div className="col-12 col-md-4">
+                <div className="col-12 col-md-3">
                     <div className="card border-0 shadow-sm h-100">
                         <div className="card-body">
                             <p className="text-muted mb-1">Monthly Sales</p>
@@ -186,7 +186,7 @@ function Dashboard() {
                     </div>
                 </div>
 
-                <div className="col-12 col-md-4">
+                {/* <div className="col-12 col-md-4">
                     <div className="card border-0 shadow-sm h-100">
                         <div className="card-body">
                             <p className="text-muted mb-1">Pre-order Sales</p>
@@ -206,9 +206,9 @@ function Dashboard() {
                             </h5>
                         </div>
                     </div>
-                </div>
+                </div> */}
 
-                <div className="col-12 col-md-4">
+                <div className="col-12 col-md-3">
                     <div className="card border-0 shadow-sm h-100">
                         <div className="card-body">
                             <p className="text-muted mb-1">Completed Orders</p>
@@ -235,6 +235,7 @@ function Dashboard() {
                             <table className="table table-hover align-middle">
                                 <thead>
                                     <tr>
+                                        <th>Category</th>
                                         <th>Food Name</th>
                                         <th>Batch No.</th>
                                         <th>Remaining Qty</th>
@@ -246,6 +247,7 @@ function Dashboard() {
                                 <tbody>
                                     {dashboard.expiryAlerts.map((item) => (
                                         <tr key={item.stockBatchId}>
+                                            <td>{item.category}</td>
                                             <td>{item.foodName}</td>
                                             <td>{item.batchNo}</td>
                                             <td>{item.quantityRemaining}</td>
@@ -290,6 +292,7 @@ function Dashboard() {
                                 <thead>
                                     <tr>
                                         <th>Date</th>
+                                        <th>Category</th>
                                         <th>Food Name</th>
                                         <th>Batch No.</th>
                                         <th>Type</th>
@@ -302,6 +305,7 @@ function Dashboard() {
                                     {dashboard.recentTransactions.map((item) => (
                                         <tr key={item.stockTransactionId}>
                                             <td>{formatDateTime(item.transactionDate)}</td>
+                                            <td>{item.category}</td>
                                             <td>{item.foodName}</td>
                                             <td>{item.batchNo}</td>
                                             <td>
@@ -339,6 +343,7 @@ function Dashboard() {
                             <table className="table table-hover align-middle">
                                 <thead>
                                     <tr>
+                                        <th>Category</th>
                                         <th>Food Name</th>
                                         <th>Total Quantity Sold</th>
                                         <th>Total Sales</th>
@@ -348,6 +353,7 @@ function Dashboard() {
                                 <tbody>
                                     {dashboard.bestSellingProducts.map((item) => (
                                         <tr key={item.foodItemId}>
+                                            <td>{item.category}</td>    
                                             <td>{item.foodName}</td>
                                             <td>{item.totalQuantitySold}</td>
                                             <td>{formatCurrency(item.totalSales)}</td>

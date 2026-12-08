@@ -60,6 +60,10 @@ public class SalesPaymentService {
                 ? BigDecimal.ZERO
                 : order.getTotalAmount();
 
+            BigDecimal totalDiscount = order.getDiscountAmount() == null
+                ? BigDecimal.ZERO
+                : order.getDiscountAmount();    
+
         BigDecimal depositAmount = order.getDepositAmount() == null
                 ? BigDecimal.ZERO
                 : order.getDepositAmount();
@@ -107,7 +111,7 @@ public class SalesPaymentService {
 
         if (newTotalPaid.compareTo(BigDecimal.ZERO) == 0) {
             paymentStatus = "UNPAID";
-        } else if (newTotalPaid.compareTo(totalAmount) < 0) {
+        } else if (newTotalPaid.compareTo(totalAmount.subtract(totalDiscount)) < 0) {
             paymentStatus = "PARTIAL";
         } else {
             paymentStatus = "PAID";
@@ -116,7 +120,7 @@ public class SalesPaymentService {
         order.setPaymentStatus(paymentStatus);
         salesOrderRepository.save(order);
 
-        BigDecimal newBalance = totalAmount.subtract(newTotalPaid);
+        BigDecimal newBalance = totalAmount.subtract(totalDiscount).subtract(newTotalPaid);
 
         return new PaymentSummaryResponse(
                 order.getSalesOrderId(),
