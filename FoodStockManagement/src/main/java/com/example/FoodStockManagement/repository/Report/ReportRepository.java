@@ -73,31 +73,29 @@ List<Object[]> getStockBalanceReport();
             """)
     List<Object[]> getStockExpiryReport();
 
-    @Query("""
-            SELECT
-                s.salesOrderId,
-                s.orderNo,
-                s.orderType,
-                s.customerName,
-                s.orderDate,
-                s.collectionDate,
-                s.orderStatus,
-                s.paymentStatus,
-                s.totalAmount
-            FROM SalesOrder s
-            WHERE
-                (:fromDate IS NULL OR s.orderDate >= :fromDate)
-                AND
-                (:toDate IS NULL OR s.orderDate <= :toDate)
-                AND
-                (:orderStatus IS NULL OR s.orderStatus = :orderStatus)
-                AND
-                (:paymentStatus IS NULL OR s.paymentStatus = :paymentStatus)
-            ORDER BY s.orderDate DESC
-            """)
-    List<Object[]> getSalesReport(
-            @Param("fromDate") LocalDateTime fromDate,
-            @Param("toDate") LocalDateTime toDate,
-            @Param("orderStatus") String orderStatus,
-            @Param("paymentStatus") String paymentStatus);
+   @Query("""
+    SELECT
+        s.salesOrderId,
+        s.orderNo,
+        s.orderType,
+        s.customerName,
+        s.orderDate,
+        s.collectionDate,
+        s.orderStatus,
+        s.paymentStatus,
+        s.totalAmount
+    FROM SalesOrder s
+    WHERE
+        s.orderDate >= COALESCE(:fromDate, s.orderDate)
+        AND s.orderDate <= COALESCE(:toDate, s.orderDate)
+        AND s.orderStatus = COALESCE(:orderStatus, s.orderStatus)
+        AND s.paymentStatus = COALESCE(:paymentStatus, s.paymentStatus)
+    ORDER BY s.orderDate DESC
+    """)
+List<Object[]> getSalesReport(
+        @Param("fromDate") LocalDateTime fromDate,
+        @Param("toDate") LocalDateTime toDate,
+        @Param("orderStatus") String orderStatus,
+        @Param("paymentStatus") String paymentStatus
+);
 }

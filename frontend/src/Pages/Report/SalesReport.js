@@ -51,16 +51,20 @@ function SalesReport() {
             const response = await ReportService.getSalesReport(
                 query ? `?${query}` : ""
             );
-
+             const responseSummary = await ReportService.getSalesReportSummary(
+                query ? `?${query}` : ""
+            );
+console.log("Sales Report Response:", response);
+console.log("Sales Report Summary:", responseSummary);
             // Map API response
-            setSales(response?.sales || []);
+            setSales(response || []);
 
             setSummary({
-                totalOrders: response?.summary?.totalOrders || 0,
-                completedOrders: response?.summary?.completedOrders || 0,
-                totalSales: response?.summary?.totalSales || 0,
-                totalPaid: response?.summary?.totalPaid || 0,
-                totalOutstanding: response?.summary?.totalOutstanding || 0
+                totalOrders: responseSummary.totalOrders || 0,
+                completedOrders: responseSummary.completedOrders || 0,
+                totalSales: responseSummary.totalSales || 0,
+                totalPaid: responseSummary.totalPaid || 0,
+                totalOutstanding: responseSummary.totalOutstanding || 0
             });
 
         } catch (err) {
