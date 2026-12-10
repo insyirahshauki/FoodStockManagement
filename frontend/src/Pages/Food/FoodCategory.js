@@ -1,5 +1,5 @@
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FoodService } from "../../Services/FoodService";
 import "./FoodCategory.css";
 import DataTable from "../../components/common/DataTable";
