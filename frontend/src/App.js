@@ -25,8 +25,9 @@ import AIExpiryRisk from "./Pages/AI/AIExpiryRisk";
 import AIProductionPlanning from "./Pages/AI/AIProductionPlanning";
 import AIBusinessAssistant from "./Pages/AI/AIBusinessAssistant";
 import AISmartAlerts from "./Pages/AI/AISmartAlerts";
-import FoodBrochure from "./Pages/Food/FoodBrochure";
+import FoodBrochure from "./Pages/Food/FoodBrochure";   
 import FoodCatalog from "./Pages/Food/FoodCatalog";
+import Supplier from "./Pages/Supplier/Supplier";   
 function App() {
     return (
         <BrowserRouter>
@@ -56,7 +57,8 @@ function App() {
                     <Route path="/ai-business-assistant" element={<AIBusinessAssistant />}/>
                     <Route path="/smart-alerts" element={<AISmartAlerts  />}/>
                     <Route path="/food-brochure" element={<FoodBrochure />}/>
-                      <Route path="/food-catalog" element={<FoodCatalog />}/>
+                    <Route path="/food-catalog" element={<FoodCatalog />}/>
+                    <Route path="/suppliers" element={<Supplier />}/>
                     {/* Other pages will be added here */}
                 </Route>
             </Routes>

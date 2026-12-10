@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Optional;
+import com.example.FoodStockManagement.model.Supplier.Supplier;
 
 public interface FoodItemRepository extends JpaRepository<FoodItem, Integer> {
 
@@ -13,4 +14,5 @@ public interface FoodItemRepository extends JpaRepository<FoodItem, Integer> {
     //boolean existsByCode(String code);
     Optional<FoodItem> findByFoodItemIdAndIsActiveTrue(Integer foodItemId);
     List<FoodItem> findByIsActiveTrueAndCategory_IsActiveTrue();
+    boolean existsBySupplier_SupplierId(Integer supplierId);
 }

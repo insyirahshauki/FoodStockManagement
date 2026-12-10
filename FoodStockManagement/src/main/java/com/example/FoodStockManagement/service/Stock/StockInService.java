@@ -38,10 +38,10 @@ public class StockInService {
 
         FoodItem foodItem = foodItemRepository
                 .findById(request.foodItemId())
-                .filter(item -> Boolean.TRUE.equals(item.getIsActive()))
+                //.filter(item -> Boolean.TRUE.equals(item.getIsActive()))
                 .orElseThrow(() ->
                         new IllegalArgumentException(
-                                "Active food item not found."
+                                "Food item not found."
                         ));
 
         String batchNo = request.batchNo().trim();

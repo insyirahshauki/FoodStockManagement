@@ -43,7 +43,10 @@ public class ReportController {
             @RequestParam(required = false) String fromDate,
             @RequestParam(required = false) String toDate,
             @RequestParam(required = false) String orderStatus,
-            @RequestParam(required = false) String paymentStatus) {
+            @RequestParam(required = false) String paymentStatus,
+            @RequestParam(required = false) Integer supplierId,
+            @RequestParam(required = false) Integer categoryId,
+            @RequestParam(required = false) Integer foodItemId) {
 
         LocalDateTime from = null;
         LocalDateTime to = null;
@@ -60,32 +63,40 @@ public class ReportController {
                 from,
                 to,
                 orderStatus,
-                paymentStatus);
+                paymentStatus,
+                supplierId,
+                categoryId,
+                foodItemId);
     }
+
     @GetMapping("/sales/summary")
-public SalesReportSummaryResponse getSalesReportSummary(
-        @RequestParam(required = false) String fromDate,
-        @RequestParam(required = false) String toDate,
-        @RequestParam(required = false) String orderStatus,
-        @RequestParam(required = false) String paymentStatus
-) {
+    public SalesReportSummaryResponse getSalesReportSummary(
+            @RequestParam(required = false) String fromDate,
+            @RequestParam(required = false) String toDate,
+            @RequestParam(required = false) String orderStatus,
+            @RequestParam(required = false) String paymentStatus,
+            @RequestParam(required = false) Integer supplierId,
+            @RequestParam(required = false) Integer categoryId,
+            @RequestParam(required = false) Integer foodItemId) {
 
-    LocalDateTime from = null;
-    LocalDateTime to = null;
+        LocalDateTime from = null;
+        LocalDateTime to = null;
 
-    if (fromDate != null && !fromDate.isBlank()) {
-        from = LocalDateTime.parse(fromDate + "T00:00:00");
+        if (fromDate != null && !fromDate.isBlank()) {
+            from = LocalDateTime.parse(fromDate + "T00:00:00");
+        }
+
+        if (toDate != null && !toDate.isBlank()) {
+            to = LocalDateTime.parse(toDate + "T23:59:59");
+        }
+
+        return reportService.getSalesReportSummary(
+                from,
+                to,
+                orderStatus,
+                paymentStatus,
+                supplierId,
+                categoryId,
+                foodItemId);
     }
-
-    if (toDate != null && !toDate.isBlank()) {
-        to = LocalDateTime.parse(toDate + "T23:59:59");
-    }
-
-    return reportService.getSalesReportSummary(
-            from,
-            to,
-            orderStatus,
-            paymentStatus
-    );
-}
 }

@@ -36,6 +36,11 @@ const SideBar = ({ closeSidebar }) => {
                 { title: "Food Catalog", path: "/food-catalog" }
             ]
         },
+         {
+            title: "Supplier Management",
+            path: "/suppliers",
+            icon: "bi-truck"
+        },
         {
             title: "Stock Management",
             icon: "bi-box-seam",

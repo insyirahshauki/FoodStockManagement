@@ -5,6 +5,7 @@ import StatusBadge from "../../components/common/StatusBadge";
 import SummaryCard from "../../components/common/SummaryCard";
 import FilterBar from "../../components/common/FilterBar";
 import DataTable from "../../components/common/DataTable";
+import { FoodService } from "../../Services/FoodService";
 
 function SalesReport() {
     const [sales, setSales] = useState([]);
@@ -22,6 +23,14 @@ function SalesReport() {
     const [orderStatus, setOrderStatus] = useState("ALL");
     const [paymentStatus, setPaymentStatus] = useState("ALL");
     const [loading, setLoading] = useState(true);
+
+    const [suppliers, setSuppliers] = useState([]);
+    const [categories, setCategories] = useState([]);
+    const [foodItems, setFoodItems] = useState([]);
+
+    const [supplierId, setSupplierId] = useState("");
+    const [categoryId, setCategoryId] = useState("");
+    const [foodItemId, setFoodItemId] = useState("");
 
     // Load Sales Report
     const loadReport = useCallback(async () => {
@@ -46,16 +55,27 @@ function SalesReport() {
                 params.append("paymentStatus", paymentStatus);
             }
 
+            if (supplierId) {
+                params.append("supplierId", supplierId);
+            }
+
+            if (categoryId) {
+                params.append("categoryId", categoryId);
+            }
+
+            if (foodItemId) {
+                params.append("foodItemId", foodItemId);
+            }
+
             const query = params.toString();
 
             const response = await ReportService.getSalesReport(
                 query ? `?${query}` : ""
             );
-             const responseSummary = await ReportService.getSalesReportSummary(
+            const responseSummary = await ReportService.getSalesReportSummary(
                 query ? `?${query}` : ""
             );
-console.log("Sales Report Response:", response);
-console.log("Sales Report Summary:", responseSummary);
+
             // Map API response
             setSales(response || []);
 
@@ -82,13 +102,49 @@ console.log("Sales Report Summary:", responseSummary);
         } finally {
             setLoading(false);
         }
-    }, [fromDate, toDate, orderStatus, paymentStatus]);
+    }, [
+        fromDate,
+        toDate,
+        orderStatus,
+        paymentStatus,
+        supplierId,
+        categoryId,
+        foodItemId
+    ]);
 
     // Load report when filters change
     useEffect(() => {
         loadReport();
     }, [loadReport]);
+    useEffect(() => {
+        const loadFilterOptions = async () => {
+            try {
+                const [supplierData, categoryData, foodData] =
+                    await Promise.all([
+                        FoodService.getActiveSuppliers(),
+                        FoodService.getFoodCategories(),
+                        FoodService.getFoodItems()
+                    ]);
 
+                setSuppliers(
+                    (supplierData || []).filter(x => x.isActive !== false)
+                );
+
+                setCategories(
+                    (categoryData || []).filter(x => x.isActive !== false)
+                );
+
+                setFoodItems(
+                    (foodData || []).filter(x => x.isActive !== false)
+                );
+
+            } catch (err) {
+                console.error("Failed to load sales report filters:", err);
+            }
+        };
+
+        loadFilterOptions();
+    }, []);
     // Format currency
     const formatMoney = (amount) => {
         return Number(amount || 0).toLocaleString("en-MY", {
@@ -103,6 +159,10 @@ console.log("Sales Report Summary:", responseSummary);
         setToDate("");
         setOrderStatus("ALL");
         setPaymentStatus("ALL");
+
+        setSupplierId("");
+        setCategoryId("");
+        setFoodItemId("");
     };
 
     // Search
@@ -337,7 +397,66 @@ console.log("Sales Report Summary:", responseSummary);
                                         </option>
                                     </select>
                                 </div>
+                                <div className="col-md-3">
+                                    <label className="form-label">Supplier</label>
 
+                                    <select
+                                        className="form-select"
+                                        value={supplierId}
+                                        onChange={(e) => setSupplierId(e.target.value)}
+                                    >
+                                        <option value="">All Suppliers</option>
+
+                                        {suppliers.map(supplier => (
+                                            <option
+                                                key={supplier.supplierId}
+                                                value={supplier.supplierId}
+                                            >
+                                                {supplier.supplierName}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div className="col-md-3">
+                                    <label className="form-label">Category</label>
+
+                                    <select
+                                        className="form-select"
+                                        value={categoryId}
+                                        onChange={(e) => setCategoryId(e.target.value)}
+                                    >
+                                        <option value="">All Categories</option>
+
+                                        {categories.map(category => (
+                                            <option
+                                                key={category.categoryId}
+                                                value={category.categoryId}
+                                            >
+                                                {category.categoryName}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div className="col-md-3">
+                                    <label className="form-label">Food Item</label>
+
+                                    <select
+                                        className="form-select"
+                                        value={foodItemId}
+                                        onChange={(e) => setFoodItemId(e.target.value)}
+                                    >
+                                        <option value="">All Food Items</option>
+
+                                        {foodItems.map(item => (
+                                            <option
+                                                key={item.foodItemId}
+                                                value={item.foodItemId}
+                                            >
+                                                {item.foodName}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
                             </FilterBar>
                         </div>
                     </div>

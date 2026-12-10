@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import jakarta.persistence.*;
+import com.example.FoodStockManagement.model.Supplier.Supplier;
 
 @Entity
 @Table(name = "FoodItem")
@@ -39,6 +40,10 @@ public class FoodItem {
     private String imagePublicId;
     @OneToMany(mappedBy = "foodItem")
     private List<FoodPrice> foodPrices;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "SupplierID", nullable = true)
+    private Supplier supplier;
 
     public Integer getFoodItemId() {
         return foodItemId;
@@ -102,6 +107,14 @@ public class FoodItem {
 
     public void setImagePublicId(String imagePublicId) {
         this.imagePublicId = imagePublicId;
+    }
+
+    public Supplier getSupplier() {
+        return supplier;
+    }
+
+    public void setSupplier(Supplier supplier) {
+        this.supplier = supplier;
     }
 
 }

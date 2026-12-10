@@ -7,7 +7,7 @@ import TableActions from "../../components/common/TableActions";
 
 const initialForm = {
     categoryId: "",
-    // code: "",
+    supplierId: "",
     foodName: "",
     unit: "",
     minimumStock: 0,
@@ -48,6 +48,9 @@ function FoodItem() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
+    const [supplierFilter, setSupplierFilter] = useState("");
+
+    const [suppliers, setSuppliers] = useState([]);
     useEffect(() => {
         loadPageData();
     }, []);
@@ -63,15 +66,19 @@ function FoodItem() {
             setLoading(true);
             setError("");
 
-            const [itemResponse, categoryResponse] = await Promise.all([
+            const [
+                itemResponse,
+                categoryResponse,
+                supplierResponse
+            ] = await Promise.all([
                 FoodService.getFoodItems(),
-                FoodService.getFoodCategories()
+                FoodService.getFoodCategories(),
+                FoodService.getActiveSuppliers()
             ]);
 
             setItems(Array.isArray(itemResponse) ? itemResponse : []);
-            setCategories(
-                Array.isArray(categoryResponse) ? categoryResponse : []
-            );
+            setCategories(Array.isArray(categoryResponse) ? categoryResponse : []);
+            setSuppliers(Array.isArray(supplierResponse) ? supplierResponse : []);
 
         } catch (err) {
             console.error(err);
@@ -102,6 +109,7 @@ function FoodItem() {
 
         setFormData({
             categoryId: String(item.categoryId || ""),
+            supplierId: item.supplierId ? String(item.supplierId) : "",
             //code: item.code || "",
             foodName: item.foodName || "",
             unit: item.unit || "",
@@ -228,7 +236,9 @@ function FoodItem() {
 
         const requestData = {
             categoryId: Number(formData.categoryId),
-            // code: formData.code.trim(),
+            supplierId: formData.supplierId
+                ? Number(formData.supplierId)
+                : null,
             foodName: formData.foodName.trim(),
             unit: formData.unit.trim(),
             minimumStock: Number(formData.minimumStock),
@@ -339,15 +349,17 @@ function FoodItem() {
         const keyword = search.toLowerCase();
 
         const matchesSearch =
-            item.foodName?.toLowerCase().includes(keyword)
-        //||
-        //item.code?.toLowerCase().includes(keyword);
+            item.foodName?.toLowerCase().includes(keyword);
 
         const matchesCategory =
             !categoryFilter ||
             String(item.categoryId) === categoryFilter;
 
-        return matchesSearch && matchesCategory;
+        const matchesSupplier =
+            !supplierFilter ||
+            String(item.supplierId || "") === supplierFilter;
+
+        return matchesSearch && matchesCategory && matchesSupplier;
     });
 
     // Categories available in edit form:
@@ -407,6 +419,11 @@ function FoodItem() {
             key: "categoryName",
             label: "Category",
             render: (row) => row.categoryName || "-"
+        },
+        {
+            key: "supplierName",
+            label: "Supplier",
+            render: (row) => row.supplierName || "-"
         },
         {
             key: "unit",
@@ -533,16 +550,15 @@ function FoodItem() {
                     <div className="card border-0 shadow-sm">
 
                         <div className="card-header bg-white py-3">
-
                             <div className="row g-3 align-items-center">
 
-                                <div className="col-lg-4">
+                                <div className="col-lg-3">
                                     <h5 className="fw-bold mb-0">
                                         Food Item List
                                     </h5>
                                 </div>
 
-                                <div className="col-lg-4">
+                                <div className="col-lg-3">
                                     <input
                                         type="text"
                                         className="form-control"
@@ -552,17 +568,13 @@ function FoodItem() {
                                     />
                                 </div>
 
-                                <div className="col-lg-4">
+                                <div className="col-lg-3">
                                     <select
                                         className="form-select"
                                         value={categoryFilter}
-                                        onChange={(e) =>
-                                            setCategoryFilter(e.target.value)
-                                        }
+                                        onChange={(e) => setCategoryFilter(e.target.value)}
                                     >
-                                        <option value="">
-                                            All Categories
-                                        </option>
+                                        <option value="">All Categories</option>
 
                                         {categories.map(category => (
                                             <option
@@ -570,9 +582,25 @@ function FoodItem() {
                                                 value={category.categoryId}
                                             >
                                                 {category.categoryName}
-                                                {!toBoolean(category.isActive)
-                                                    ? " (Inactive)"
-                                                    : ""}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+
+                                <div className="col-lg-3">
+                                    <select
+                                        className="form-select"
+                                        value={supplierFilter}
+                                        onChange={(e) => setSupplierFilter(e.target.value)}
+                                    >
+                                        <option value="">All Suppliers</option>
+
+                                        {suppliers.map(supplier => (
+                                            <option
+                                                key={supplier.supplierId}
+                                                value={supplier.supplierId}
+                                            >
+                                                {supplier.supplierName}
                                             </option>
                                         ))}
                                     </select>
@@ -747,7 +775,34 @@ function FoodItem() {
 
                                                 </select>
                                             </div>
+                                            {/* Supplier */}
+                                            <div className="col-md-6">
+                                                <label className="form-label fw-semibold">
+                                                    Supplier
+                                                </label>
 
+                                                <select
+                                                    className="form-select"
+                                                    name="supplierId"
+                                                    value={formData.supplierId}
+                                                    onChange={handleChange}
+                                                >
+                                                    <option value="">No Supplier</option>
+
+                                                    {suppliers.map(supplier => (
+                                                        <option
+                                                            key={supplier.supplierId}
+                                                            value={supplier.supplierId}
+                                                        >
+                                                            {supplier.supplierName}
+                                                        </option>
+                                                    ))}
+                                                </select>
+
+                                                <small className="text-muted">
+                                                    Select the supplier for this food item (optional).
+                                                </small>
+                                            </div>
                                             {/* Code */}
                                             {/* <div className="col-md-6">
                                                 <label className="form-label fw-semibold">
@@ -788,7 +843,7 @@ function FoodItem() {
                                                 <label className="form-label fw-semibold">
                                                     Unit <span className="text-danger">*</span>
                                                 </label>
- <input
+                                                <input
                                                     type="text"
                                                     className="form-control"
                                                     name="unit"
@@ -797,7 +852,7 @@ function FoodItem() {
                                                     placeholder="Enter unit"
                                                     required
                                                 />
-                                               
+
                                             </div>
 
                                             {/* Minimum Stock */}

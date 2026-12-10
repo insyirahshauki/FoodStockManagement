@@ -12,5 +12,6 @@ public record SalesReportResponse(
         LocalDateTime collectionDate,
         String orderStatus,
         String paymentStatus,
-        BigDecimal totalAmount
+        BigDecimal totalAmount,
+        BigDecimal discountAmount
 ) {}

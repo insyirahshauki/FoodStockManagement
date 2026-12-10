@@ -17,6 +17,8 @@ import com.example.FoodStockManagement.service.CloudinaryService;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.Map;
+import com.example.FoodStockManagement.model.Supplier.Supplier;
+import com.example.FoodStockManagement.repository.Supplier.SupplierRepository;
 
 @Service
 public class FoodItemService {
@@ -25,17 +27,20 @@ public class FoodItemService {
     private final FoodCategoryRepository categoryRepository;
     private final FoodPriceRepository priceRepository;
     private final CloudinaryService cloudinaryService;
+    private final SupplierRepository supplierRepository;
 
     public FoodItemService(
             FoodItemRepository foodItemRepository,
             FoodCategoryRepository categoryRepository,
             FoodPriceRepository priceRepository,
-            CloudinaryService cloudinaryService) {
+            CloudinaryService cloudinaryService,
+            SupplierRepository supplierRepository) {
 
         this.foodItemRepository = foodItemRepository;
         this.categoryRepository = categoryRepository;
         this.priceRepository = priceRepository;
         this.cloudinaryService = cloudinaryService;
+        this.supplierRepository = supplierRepository;
     }
 
     @Transactional(readOnly = true)
@@ -63,7 +68,7 @@ public class FoodItemService {
         // String code = request.code().trim();
 
         // if (foodItemRepository.existsByCode(code)) {
-        //     throw new IllegalArgumentException("Code already exists.");
+        // throw new IllegalArgumentException("Code already exists.");
         // }
 
         FoodCategory category = getActiveCategory(request.categoryId());
@@ -71,6 +76,7 @@ public class FoodItemService {
         FoodItem item = new FoodItem();
 
         item.setCategory(category);
+        item.setSupplier(getActiveSupplier(request.supplierId()));
         item.setFoodName(request.foodName().trim());
         item.setUnit(request.unit().trim());
         item.setMinimumStock(request.minimumStock());
@@ -96,17 +102,18 @@ public class FoodItemService {
 
         FoodItem existing = getFoodItem(id);
 
-       // String code = request.code().trim();
+        // String code = request.code().trim();
 
         // if (!existing.getCode().equalsIgnoreCase(code)
-        //         && foodItemRepository.existsByCode(code)) {
-        //     throw new IllegalArgumentException("Code already exists.");
+        // && foodItemRepository.existsByCode(code)) {
+        // throw new IllegalArgumentException("Code already exists.");
         // }
 
         FoodCategory category = getActiveCategory(request.categoryId());
-
+        existing.setSupplier(getActiveSupplier(request.supplierId()));
         existing.setCategory(category);
-        //existing.setCode(code);
+        
+        // existing.setCode(code);
         existing.setFoodName(request.foodName().trim());
         existing.setUnit(request.unit().trim());
         existing.setMinimumStock(request.minimumStock());
@@ -167,7 +174,7 @@ public class FoodItemService {
         }
 
         // if (request.code() == null || request.code().isBlank()) {
-        //     throw new IllegalArgumentException("Code is required.");
+        // throw new IllegalArgumentException("Code is required.");
         // }
 
         if (request.foodName() == null || request.foodName().isBlank()) {
@@ -267,7 +274,13 @@ public class FoodItemService {
                 item.getIsActive(),
                 item.getCreatedAt(),
                 item.getImageUrl(),
-                item.getImagePublicId());
+                item.getImagePublicId(),
+                item.getSupplier() != null
+                        ? item.getSupplier().getSupplierId()
+                        : null,
+                item.getSupplier() != null
+                        ? item.getSupplier().getSupplierName()
+                        : null);
     }
 
     @Transactional
@@ -308,11 +321,23 @@ public class FoodItemService {
     @Transactional(readOnly = true)
     public List<FoodItemResponse> getActiveFoodItemsForCatalogue() {
 
-     return foodItemRepository
-        .findByIsActiveTrueAndCategory_IsActiveTrue()
-        .stream()
-        .sorted(Comparator.comparing(FoodItem::getFoodItemId))
-        .map(this::mapToResponse)
-        .toList();
+        return foodItemRepository
+                .findByIsActiveTrueAndCategory_IsActiveTrue()
+                .stream()
+                .sorted(Comparator.comparing(FoodItem::getFoodItemId))
+                .map(this::mapToResponse)
+                .toList();
+    }
+
+    private Supplier getActiveSupplier(Integer id) {
+
+        if (id == null) {
+            return null;
+        }
+
+        return supplierRepository.findById(id)
+                .filter(supplier -> Boolean.TRUE.equals(supplier.getIsActive()))
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Active supplier not found."));
     }
 }

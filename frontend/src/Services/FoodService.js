@@ -96,4 +96,29 @@ export const FoodService = {
     getActiveFoodItemsForCatalogue: () =>
         request("/food-items/catalogue"),
 
+    // Suppliers
+    getSuppliers: () => request("/suppliers"),
+
+    getActiveSuppliers: () => request("/suppliers/active"),
+
+    getSupplierById: (id) =>
+        request(`/suppliers/${id}`),
+
+    createSupplier: (data) =>
+        request("/suppliers", {
+            method: "POST",
+            body: JSON.stringify(data)
+        }),
+
+    updateSupplier: (id, data) =>
+        request(`/suppliers/${id}`, {
+            method: "PUT",
+            body: JSON.stringify(data)
+        }),
+
+    deleteSupplier: (id) =>
+        request(`/suppliers/${id}`, {
+            method: "DELETE"
+        }),
+
 };

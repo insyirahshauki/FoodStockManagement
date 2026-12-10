@@ -73,29 +73,75 @@ List<Object[]> getStockBalanceReport();
             """)
     List<Object[]> getStockExpiryReport();
 
-   @Query("""
+ @Query(value = """
     SELECT
-        s.salesOrderId,
-        s.orderNo,
-        s.orderType,
-        s.customerName,
-        s.orderDate,
-        s.collectionDate,
-        s.orderStatus,
-        s.paymentStatus,
-        s.totalAmount
-    FROM SalesOrder s
+        s.salesorderid,
+        s.orderno,
+        s.ordertype,
+        s.customername,
+        s.orderdate,
+        s.collectiondate,
+        s.orderstatus,
+        s.paymentstatus,
+        s.totalamount,
+        s.discountamount
+    FROM salesorder s
     WHERE
-        s.orderDate >= COALESCE(:fromDate, s.orderDate)
-        AND s.orderDate <= COALESCE(:toDate, s.orderDate)
-        AND s.orderStatus = COALESCE(:orderStatus, s.orderStatus)
-        AND s.paymentStatus = COALESCE(:paymentStatus, s.paymentStatus)
-    ORDER BY s.orderDate DESC
-    """)
+        (CAST(:fromDate AS timestamp) IS NULL
+            OR s.orderdate >= CAST(:fromDate AS timestamp))
+
+        AND (CAST(:toDate AS timestamp) IS NULL
+            OR s.orderdate <= CAST(:toDate AS timestamp))
+
+        AND (CAST(:orderStatus AS varchar) IS NULL
+            OR s.orderstatus = CAST(:orderStatus AS varchar))
+
+        AND (CAST(:paymentStatus AS varchar) IS NULL
+            OR s.paymentstatus = CAST(:paymentStatus AS varchar))
+
+        AND (
+            CAST(:supplierId AS integer) IS NULL
+            OR EXISTS (
+                SELECT 1
+                FROM salesorderdetail d
+                JOIN fooditem f
+                    ON f.fooditemid = d.fooditemid
+                WHERE d.salesorderid = s.salesorderid
+                  AND f.supplierid = CAST(:supplierId AS integer)
+            )
+        )
+
+        AND (
+            CAST(:categoryId AS integer) IS NULL
+            OR EXISTS (
+                SELECT 1
+                FROM salesorderdetail d
+                JOIN fooditem f
+                    ON f.fooditemid = d.fooditemid
+                WHERE d.salesorderid = s.salesorderid
+                  AND f.categoryid = CAST(:categoryId AS integer)
+            )
+        )
+
+        AND (
+            CAST(:foodItemId AS integer) IS NULL
+            OR EXISTS (
+                SELECT 1
+                FROM salesorderdetail d
+                WHERE d.salesorderid = s.salesorderid
+                  AND d.fooditemid = CAST(:foodItemId AS integer)
+            )
+        )
+
+    ORDER BY s.orderdate DESC
+    """, nativeQuery = true)
 List<Object[]> getSalesReport(
         @Param("fromDate") LocalDateTime fromDate,
         @Param("toDate") LocalDateTime toDate,
         @Param("orderStatus") String orderStatus,
-        @Param("paymentStatus") String paymentStatus
+        @Param("paymentStatus") String paymentStatus,
+        @Param("supplierId") Integer supplierId,
+        @Param("categoryId") Integer categoryId,
+        @Param("foodItemId") Integer foodItemId
 );
 }
