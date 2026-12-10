@@ -30,41 +30,49 @@ const StockBalance = () => {
         }
     };
 
-    const summary = useMemo(() => {
-        return {
-            totalProducts: stockItems.length,
-            inStock: stockItems.filter(
-                item => item.stockStatus === "IN_STOCK"
-            ).length,
-            lowStock: stockItems.filter(
-                item => item.stockStatus === "LOW_STOCK"
-            ).length,
-            outOfStock: stockItems.filter(
-                item => item.stockStatus === "OUT_OF_STOCK"
-            ).length,
-            totalQuantity: stockItems.reduce(
-                (total, item) => total + (item.totalQuantity || 0),
-                0
-            ),
-        };
-    }, [stockItems]);
+  const summary = useMemo(() => {
+    const visibleItems = stockItems.filter(
+        item => ["IN_STOCK", "LOW_STOCK"].includes(item.stockStatus)
+    );
+
+    return {
+        totalProducts: visibleItems.length,
+
+        inStock: visibleItems.filter(
+            item => item.stockStatus === "IN_STOCK"
+        ).length,
+
+        lowStock: visibleItems.filter(
+            item => item.stockStatus === "LOW_STOCK"
+        ).length,
+
+        totalQuantity: visibleItems.reduce(
+            (total, item) => total + (item.totalQuantity || 0),
+            0
+        ),
+    };
+}, [stockItems]);
 
     const filteredItems = useMemo(() => {
-        return stockItems.filter(item => {
-            const keyword = search.toLowerCase();
+    return stockItems.filter(item => {
 
-            const matchesSearch =
-                (item.foodName || "").toLowerCase().includes(keyword)
-                ||
-                (item.categoryName || "").toLowerCase().includes(keyword);
+        // Display only In Stock and Low Stock
+        const isVisibleStatus =
+            ["IN_STOCK", "LOW_STOCK"].includes(item.stockStatus);
 
-            const matchesStatus =
-                statusFilter === "ALL" ||
-                item.stockStatus === statusFilter;
+        const keyword = search.toLowerCase();
 
-            return matchesSearch && matchesStatus;
-        });
-    }, [stockItems, search, statusFilter]);
+        const matchesSearch =
+            (item.foodName || "").toLowerCase().includes(keyword) ||
+            (item.categoryName || "").toLowerCase().includes(keyword);
+
+        const matchesStatus =
+            statusFilter === "ALL" ||
+            item.stockStatus === statusFilter;
+
+        return isVisibleStatus && matchesSearch && matchesStatus;
+    });
+}, [stockItems, search, statusFilter]);
 
     const getStatusLabel = (status) => {
         switch (status) {
@@ -72,8 +80,8 @@ const StockBalance = () => {
                 return "In Stock";
             case "LOW_STOCK":
                 return "Low Stock";
-            case "OUT_OF_STOCK":
-                return "Out of Stock";
+            // case "OUT_OF_STOCK":
+            //     return "Out of Stock";
             default:
                 return status;
         }
@@ -85,8 +93,8 @@ const StockBalance = () => {
                 return "stock-status-in";
             case "LOW_STOCK":
                 return "stock-status-low";
-            case "OUT_OF_STOCK":
-                return "stock-status-out";
+            // case "OUT_OF_STOCK":
+            //     return "stock-status-out";
             default:
                 return "";
         }
@@ -241,7 +249,7 @@ const StockBalance = () => {
                         </div>
                     </div>
 
-                    <div className="col-6 col-lg">
+                    {/* <div className="col-6 col-lg">
                         <div className="stock-summary-card">
                             <div className="summary-icon icon-out">
                                 <i className="bi bi-x-circle"></i>
@@ -251,7 +259,7 @@ const StockBalance = () => {
                                 <h4>{summary.outOfStock}</h4>
                             </div>
                         </div>
-                    </div>
+                    </div> */}
 
                 </div>
 
@@ -290,7 +298,7 @@ const StockBalance = () => {
                                     <option value="ALL">All Stock Status</option>
                                     <option value="IN_STOCK">In Stock</option>
                                     <option value="LOW_STOCK">Low Stock</option>
-                                    <option value="OUT_OF_STOCK">Out of Stock</option>
+                                    {/* <option value="OUT_OF_STOCK">Out of Stock</option> */}
                                 </select>
                             </div>
 

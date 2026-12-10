@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { StockService } from "../../Services/StockService";
+import { FoodService } from "../../Services/FoodService";
 import "./StockIn.css";
 
 const StockIn = () => {
@@ -9,19 +10,26 @@ const StockIn = () => {
     const [saving, setSaving] = useState(false);
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
+    const [categories, setCategories] = useState([]);
 
+    const [categoryId, setCategoryId] = useState("");
+    const [foodItemId, setFoodItemId] = useState("");
+
+    const filteredFoodItems = foodItems.filter(
+        item => Number(item.categoryId) === Number(categoryId)
+    );
     const [form, setForm] = useState({
         foodItemId: "",
         batchNo: "",
         receivedDate: new Date().toISOString().slice(0, 10),
         expiryDate: "",
         quantityReceived: "",
-        unitCost: "",
+        // unitCost: "",
         notes: "",
     });
 
     useEffect(() => {
-        loadFoodItems();
+        loadData();
     }, []);
 
     const loadFoodItems = async () => {
@@ -52,7 +60,7 @@ const StockIn = () => {
             receivedDate: new Date().toISOString().slice(0, 10),
             expiryDate: "",
             quantityReceived: "",
-            unitCost: "",
+            // unitCost: "",
             notes: "",
         });
     };
@@ -78,10 +86,10 @@ const StockIn = () => {
             return;
         }
 
-        if (Number(form.unitCost) < 0 || form.unitCost === "") {
-            setError("Please enter a valid unit cost.");
-            return;
-        }
+        // if (Number(form.unitCost) < 0 || form.unitCost === "") {
+        //     setError("Please enter a valid unit cost.");
+        //     return;
+        // }
 
         if (
             form.expiryDate &&
@@ -97,7 +105,7 @@ const StockIn = () => {
             receivedDate: form.receivedDate || null,
             expiryDate: form.expiryDate || null,
             quantityReceived: Number(form.quantityReceived),
-            unitCost: Number(form.unitCost),
+            //unitCost: Number(form.unitCost),
             notes: form.notes.trim(),
         };
 
@@ -114,7 +122,25 @@ const StockIn = () => {
             setSaving(false);
         }
     };
+    const loadData = async () => {
+        try {
+            const [categoryData, foodData] = await Promise.all([
+                FoodService.getFoodCategories(),
+                FoodService.getFoodItems()
+            ]);
 
+            setCategories(categoryData || []);
+            setFoodItems(foodData || []);
+
+        } catch (error) {
+            console.error("Failed to load data:", error);
+        }
+    };
+    // useEffect(() => {
+
+
+    //     loadData();
+    // }, []);
     return (
         <div className="page-container">
 
@@ -144,6 +170,28 @@ const StockIn = () => {
                         <div className="card-body">
                             <form onSubmit={handleSubmit}>
                                 <div className="row g-3">
+                                    <div className="col-md-6">
+                                        <label className="form-label">
+                                            Category <span className="text-danger">*</span>
+                                        </label>
+
+                                        <select
+                                            className="form-select"
+                                            value={categoryId}
+                                            onChange={(e) => {
+                                                setCategoryId(e.target.value);
+                                                setFoodItemId("");
+                                            }}
+                                        >
+                                            <option value="">Select Category</option>
+
+                                            {categories.map(category => (
+                                                <option key={category.categoryId} value={category.categoryId}>
+                                                    {category.categoryName}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
 
                                     <div className="col-md-6">
                                         <label className="form-label">
@@ -152,20 +200,15 @@ const StockIn = () => {
 
                                         <select
                                             className="form-select"
-                                            name="foodItemId"
-                                            value={form.foodItemId}
-                                            onChange={handleChange}
-                                            disabled={loading}
-                                            required
+                                            value={foodItemId}
+                                            onChange={(e) => setFoodItemId(e.target.value)}
+                                            disabled={!categoryId}
                                         >
-                                            <option value="">Select food item</option>
+                                            <option value="">Select Food Item</option>
 
-                                            {foodItems.map((item) => (
-                                                <option
-                                                    key={item.foodItemId}
-                                                    value={item.foodItemId}
-                                                >
-                                                    {item.categoryName} - {item.foodName}
+                                            {filteredFoodItems.map(item => (
+                                                <option key={item.foodItemId} value={item.foodItemId}>
+                                                    {item.foodName} / {item.unit}
                                                 </option>
                                             ))}
                                         </select>
@@ -240,7 +283,7 @@ const StockIn = () => {
                                         />
                                     </div>
 
-                                    <div className="col-md-6">
+                                    {/* <div className="col-md-6">
                                         <label className="form-label">
                                             Unit Cost (RM) <span className="text-danger">*</span>
                                         </label>
@@ -256,7 +299,7 @@ const StockIn = () => {
                                             placeholder="0.00"
                                             required
                                         />
-                                    </div>
+                                    </div> */}
 
                                     <div className="col-12">
                                         <label className="form-label">Notes</label>

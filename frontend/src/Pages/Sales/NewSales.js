@@ -20,13 +20,14 @@ const NewSales = () => {
     const [discountAmount, setDiscountAmount] = useState("0");
     const [notes, setNotes] = useState("");
     const [items, setItems] = useState([
-        { foodItemId: "", quantity: 1 }
+        { categoryId: "", foodItemId: "", quantity: 1 }
     ]);
 
     const [loading, setLoading] = useState(false);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
+    const [categories, setCategories] = useState([]);
 
     useEffect(() => {
         loadFoodItems();
@@ -35,16 +36,31 @@ const NewSales = () => {
     const loadFoodItems = async () => {
         try {
             setLoading(true);
-            const response = await FoodService.getFoodItems();
+            setError("");
 
-            // Supports either a direct array or Spring Page response.
-            const data = Array.isArray(response)
-                ? response
-                : response?.content || [];
+            const [categoryResponse, foodResponse] = await Promise.all([
+                FoodService.getFoodCategories(),
+                FoodService.getFoodItems()
+            ]);
 
-            setFoodItems(data.filter(item => item.isActive !== false));
+            const categoryData = Array.isArray(categoryResponse)
+                ? categoryResponse
+                : categoryResponse?.content || [];
+
+            const foodData = Array.isArray(foodResponse)
+                ? foodResponse
+                : foodResponse?.content || [];
+
+            setCategories(
+                categoryData.filter(category => category.isActive !== false)
+            );
+
+            setFoodItems(
+                foodData.filter(item => item.isActive !== false)
+            );
+
         } catch (err) {
-            setError(err.message || "Failed to load food items.");
+            setError(err.message || "Failed to load order item data.");
         } finally {
             setLoading(false);
         }
@@ -56,23 +72,23 @@ const NewSales = () => {
         );
 
     const orderDetails = useMemo(() => {
-    return items.map(item => {
-        const food = foodItems.find(
-            food => String(food.foodItemId) === String(item.foodItemId)
-        );
+        return items.map(item => {
+            const food = foodItems.find(
+                food => String(food.foodItemId) === String(item.foodItemId)
+            );
 
-        const quantity = Number(item.quantity || 0);
-        const unitPrice = Number(food?.sellingPrice || 0);
+            const quantity = Number(item.quantity || 0);
+            const unitPrice = Number(food?.sellingPrice || 0);
 
-        return {
-            ...item,
-            food,
-            quantity,
-            unitPrice,
-            subtotal: quantity * unitPrice
-        };
-    });
-}, [items, foodItems]);
+            return {
+                ...item,
+                food,
+                quantity,
+                unitPrice,
+                subtotal: quantity * unitPrice
+            };
+        });
+    }, [items, foodItems]);
 
     const totalAmount = orderDetails.reduce(
         (sum, item) => sum + item.subtotal, 0
@@ -99,10 +115,24 @@ const NewSales = () => {
         );
     };
 
+    const handleCategoryChange = (index, value) => {
+        setItems(previous =>
+            previous.map((item, i) =>
+                i === index
+                    ? {
+                        ...item,
+                        categoryId: value,
+                        foodItemId: ""
+                    }
+                    : item
+            )
+        );
+    };
+
     const addItem = () => {
         setItems(previous => [
             ...previous,
-            { foodItemId: "", quantity: 1 }
+            { categoryId: "", foodItemId: "", quantity: 1 }
         ]);
     };
 
@@ -122,7 +152,7 @@ const NewSales = () => {
         setDepositAmount("0");
         setDiscountAmount("0");
         setNotes("");
-        setItems([{ foodItemId: "", quantity: 1 }]);
+        setItems([{ categoryId: "", foodItemId: "", quantity: 1 }]);
     };
 
     const handleSubmit = async (e) => {
@@ -369,6 +399,9 @@ const NewSales = () => {
                                         <table className="table align-middle">
                                             <thead>
                                                 <tr>
+                                                    <th style={{ minWidth: "180px" }}>
+                                                        Category
+                                                    </th>
                                                     <th style={{ minWidth: "220px" }}>
                                                         Food Item
                                                     </th>
@@ -382,77 +415,111 @@ const NewSales = () => {
                                             </thead>
 
                                             <tbody>
-                                                {orderDetails.map((item, index) => (
-                                                    <tr key={index}>
-                                                        <td>
-                                                            <select
-                                                                className="form-select"
-                                                                value={item.foodItemId}
-                                                                onChange={e =>
-                                                                    handleItemChange(
-                                                                        index,
-                                                                        "foodItemId",
-                                                                        e.target.value
-                                                                    )
-                                                                }
-                                                                required
-                                                            >
-                                                                <option value="">
-                                                                    Select food item
-                                                                </option>
+                                                {orderDetails.map((item, index) => {
 
-                                                                {foodItems.map(food => (
-                                                                    <option
-                                                                        key={food.foodItemId}
-                                                                        value={food.foodItemId}
-                                                                    >
-                                                                         {food.categoryName} - {food.foodName}
-                                                                    </option>
-                                                                ))}
-                                                            </select>
-                                                        </td>
+                                                    const filteredFoodItems = foodItems.filter(
+                                                        food => String(food.categoryId) === String(item.categoryId)
+                                                    );
 
-                                                        <td>
-                                                            {item.food
-                                                                ? currency(item.unitPrice)
-                                                                : "-"}
-                                                        </td>
+                                                    return (
+                                                        <tr key={index}>
+                                                            {/* Category */}
+                                                            <td>
+                                                                <select
+                                                                    className="form-select"
+                                                                    value={item.categoryId}
+                                                                    onChange={e =>
+                                                                        handleCategoryChange(index, e.target.value)
+                                                                    }
+                                                                    required
+                                                                >
+                                                                    <option value="">Select category</option>
 
-                                                        <td>
-                                                            <input
-                                                                type="number"
-                                                                className="form-control"
-                                                                min="1"
-                                                                step="1"
-                                                                value={item.quantity}
-                                                                onChange={e =>
-                                                                    handleItemChange(
-                                                                        index,
-                                                                        "quantity",
-                                                                        e.target.value
-                                                                    )
-                                                                }
-                                                                required
-                                                            />
-                                                        </td>
+                                                                    {categories.map(category => (
+                                                                        <option
+                                                                            key={category.categoryId}
+                                                                            value={category.categoryId}
+                                                                        >
+                                                                            {category.categoryName}
+                                                                        </option>
+                                                                    ))}
+                                                                </select>
+                                                            </td>
 
-                                                        <td className="fw-semibold">
-                                                            {currency(item.subtotal)}
-                                                        </td>
+                                                            {/* Food Item */}
+                                                            <td>
+                                                                <select
+                                                                    className="form-select"
+                                                                    value={item.foodItemId}
+                                                                    onChange={e =>
+                                                                        handleItemChange(
+                                                                            index,
+                                                                            "foodItemId",
+                                                                            e.target.value
+                                                                        )
+                                                                    }
+                                                                    disabled={!item.categoryId}
+                                                                    required
+                                                                >
+                                                                    <option value="">Select food item</option>
 
-                                                        <td>
-                                                            <button
-                                                                type="button"
-                                                                className="btn btn-outline-danger btn-sm"
-                                                                onClick={() => removeItem(index)}
-                                                                disabled={items.length === 1}
-                                                                title="Remove item"
-                                                            >
-                                                                <i className="bi bi-trash" />
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                ))}
+                                                                    {filteredFoodItems.map(food => (
+                                                                        <option
+                                                                            key={food.foodItemId}
+                                                                            value={food.foodItemId}
+                                                                        >
+                                                                            {food.foodName} / {food.unit}
+                                                                        </option>
+                                                                    ))}
+                                                                </select>
+                                                            </td>
+
+                                                            {/* Unit Price */}
+                                                            <td>
+                                                                {item.food
+                                                                    ? currency(item.unitPrice)
+                                                                    : "-"}
+                                                            </td>
+
+                                                            {/* Quantity */}
+                                                            <td>
+                                                                <input
+                                                                    type="number"
+                                                                    className="form-control"
+                                                                    min="1"
+                                                                    step="1"
+                                                                    value={item.quantity}
+                                                                    onChange={e =>
+                                                                        handleItemChange(
+                                                                            index,
+                                                                            "quantity",
+                                                                            e.target.value
+                                                                        )
+                                                                    }
+                                                                    required
+                                                                />
+                                                            </td>
+
+                                                            {/* Subtotal */}
+                                                            <td className="fw-semibold">
+                                                                {currency(item.subtotal)}
+                                                            </td>
+
+                                                            {/* Remove */}
+                                                            <td>
+                                                                <button
+                                                                    type="button"
+                                                                    className="btn btn-outline-danger btn-sm"
+                                                                    onClick={() => removeItem(index)}
+                                                                    disabled={items.length === 1}
+                                                                    title="Remove item"
+                                                                >
+                                                                    <i className="bi bi-trash" />
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    );
+                                                })}
                                             </tbody>
                                         </table>
                                     </div>
@@ -489,7 +556,7 @@ const NewSales = () => {
                                                 onChange={e => setDepositAmount(e.target.value)}
                                             />
                                         </div>
-         <div className="mb-3">
+                                        <div className="mb-3">
                                             <label className="form-label">
                                                 Discount Amount (RM)
                                             </label>

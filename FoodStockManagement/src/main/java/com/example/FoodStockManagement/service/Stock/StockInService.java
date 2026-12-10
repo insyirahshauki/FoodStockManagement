@@ -68,7 +68,7 @@ public class StockInService {
         batch.setExpiryDate(request.expiryDate());
         batch.setQuantityReceived(request.quantityReceived());
         batch.setQuantityRemaining(request.quantityReceived());
-        batch.setUnitCost(request.unitCost());
+        //batch.setUnitCost(request.unitCost());
         batch.setNotes(request.notes());
 
         StockBatch savedBatch = stockBatchRepository.save(batch);
@@ -120,13 +120,13 @@ public class StockInService {
             );
         }
 
-        if (request.unitCost() == null
-                || request.unitCost().compareTo(BigDecimal.ZERO) < 0
-                || request.unitCost().scale() > 2) {
-            throw new IllegalArgumentException(
-                    "Unit cost must be zero or greater with up to 2 decimal places."
-            );
-        }
+        // if (request.unitCost() == null
+        //         || request.unitCost().compareTo(BigDecimal.ZERO) < 0
+        //         || request.unitCost().scale() > 2) {
+        //     throw new IllegalArgumentException(
+        //             "Unit cost must be zero or greater with up to 2 decimal places."
+        //     );
+        // }
 
         LocalDate receivedDate = request.receivedDate() != null
                 ? request.receivedDate()

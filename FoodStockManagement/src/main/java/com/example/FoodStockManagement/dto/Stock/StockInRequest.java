@@ -9,6 +9,6 @@ public record StockInRequest(
         LocalDate receivedDate,
         LocalDate expiryDate,
         Integer quantityReceived,
-        BigDecimal unitCost,
+        //BigDecimal unitCost,
         String notes
 ) {}

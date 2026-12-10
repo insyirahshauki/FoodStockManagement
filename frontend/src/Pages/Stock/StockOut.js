@@ -1,6 +1,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { StockService } from "../../Services/StockService";
+import { FoodService } from "../../Services/FoodService";
 import "./StockOut.css";
 
 const StockOut = () => {
@@ -15,9 +16,13 @@ const StockOut = () => {
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const [successResult, setSuccessResult] = useState(null);
+    const [categories, setCategories] = useState([]);
+
+    const [categoryId, setCategoryId] = useState("");
+    const [foodItemId, setFoodItemId] = useState("");
 
     useEffect(() => {
-        loadFoodItems();
+        loadData();
     }, []);
 
 
@@ -36,6 +41,9 @@ const StockOut = () => {
         }
     };
 
+    const filteredFoodItems = foodItems.filter(
+        item => Number(item.categoryId) === Number(categoryId)
+    );
 
     const stockAvailable = useMemo(() => {
         if (!selectedFoodItem) return 0;
@@ -63,7 +71,7 @@ const StockOut = () => {
     const resetForm = () => {
         setSelectedFoodItem(null);
         setQuantity("");
-       // setReferenceNo("");
+        // setReferenceNo("");
         setNotes("");
         setSuccessResult(null);
         setError("");
@@ -138,6 +146,20 @@ const StockOut = () => {
         }
     };
 
+    const loadData = async () => {
+        try {
+            const [categoryData, foodData] = await Promise.all([
+                FoodService.getFoodCategories(),
+                FoodService.getFoodItems()
+            ]);
+
+            setCategories(categoryData || []);
+            setFoodItems(foodData || []);
+
+        } catch (error) {
+            console.error("Failed to load stock out data:", error);
+        }
+    };
 
     return (
         <div className="page-container">
@@ -191,6 +213,37 @@ const StockOut = () => {
 
                                 <div className="card-body">
                                     <form onSubmit={handleSubmit}>
+                                        <div className="mb-3">
+                                            <label className="form-label">
+                                                Categories <span className="text-danger">*</span>
+                                            </label>
+
+                                            <select
+                                                className="form-select"
+                                                value={categoryId}
+                                                onChange={(e) => {
+                                                    setCategoryId(e.target.value);
+                                                    setFoodItemId("");
+                                                }}
+                                            >
+                                                <option value="">Select Category</option>
+
+                                                {categories.map(category => (
+                                                    <option
+                                                        key={category.categoryId}
+                                                        value={category.categoryId}
+                                                    >
+                                                        {category.categoryName}
+                                                    </option>
+                                                ))}
+                                            </select>
+
+                                            {loading && (
+                                                <small className="text-muted">
+                                                    Loading food items...
+                                                </small>
+                                            )}
+                                        </div>
 
                                         <div className="mb-3">
                                             <label className="form-label">
@@ -199,19 +252,18 @@ const StockOut = () => {
 
                                             <select
                                                 className="form-select"
-                                                value={selectedFoodItem?.foodItemId || ""}
-                                                onChange={handleFoodItemChange}
-                                                disabled={loading || saving}
-                                                required
+                                                value={foodItemId}
+                                                onChange={(e) => setFoodItemId(e.target.value)}
+                                                disabled={!categoryId}
                                             >
-                                                <option value="">Select food item</option>
+                                                <option value="">Select Food Item</option>
 
-                                                {foodItems.map(item => (
+                                                {filteredFoodItems.map(item => (
                                                     <option
                                                         key={item.foodItemId}
                                                         value={item.foodItemId}
                                                     >
-                                                        {item.categoryName} - {item.foodName}
+                                                        {item.foodName} / {item.unit}
                                                     </option>
                                                 ))}
                                             </select>
