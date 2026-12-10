@@ -318,7 +318,7 @@ const StockIn = () => {
                                     <button
                                         type="submit"
                                         className="btn btn-primary"
-                                        disabled={saving || loading}
+                                        disabled={saving}
                                     >
                                         {saving ? "Saving..." : "Save Stock In"}
                                     </button>

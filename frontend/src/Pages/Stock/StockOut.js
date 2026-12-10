@@ -208,7 +208,7 @@ const StockOut = () => {
                                                 ))}
                                             </select>
 
-                                            {loading && (
+                                            {(
                                                 <small className="text-muted">
                                                     Loading food items...
                                                 </small>
@@ -238,7 +238,7 @@ const StockOut = () => {
                                                 ))}
                                             </select>
 
-                                            {loading && (
+                                            {(
                                                 <small className="text-muted">
                                                     Loading food items...
                                                 </small>
@@ -375,7 +375,6 @@ const StockOut = () => {
                                                 className="btn btn-primary"
                                                 disabled={
                                                     saving ||
-                                                    loading ||
                                                     !selectedFoodItem ||
                                                     !quantity ||
                                                     Number(quantity) <= 0 ||
