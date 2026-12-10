@@ -32,18 +32,6 @@ const StockIn = () => {
         loadData();
     }, []);
 
-    const loadFoodItems = async () => {
-        try {
-            setLoading(true);
-            const response = await StockService.getStockInItems();
-            setFoodItems(response);
-        } catch (err) {
-            setError(err.message || "Failed to load food items.");
-        } finally {
-            setLoading(false);
-        }
-    };
-
     const handleChange = (e) => {
         const { name, value } = e.target;
 

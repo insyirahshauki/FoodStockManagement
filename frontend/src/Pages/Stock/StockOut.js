@@ -25,22 +25,6 @@ const StockOut = () => {
         loadData();
     }, []);
 
-
-    const loadFoodItems = async () => {
-        try {
-            setLoading(true);
-            setError("");
-
-            const response = await StockService.getStockBalance();
-            console.log(response)
-            setFoodItems(Array.isArray(response) ? response : []);
-        } catch (err) {
-            setError(err.message || "Failed to load stock balance.");
-        } finally {
-            setLoading(false);
-        }
-    };
-
     const filteredFoodItems = foodItems.filter(
         item => Number(item.categoryId) === Number(categoryId)
     );
