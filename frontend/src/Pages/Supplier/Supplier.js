@@ -190,7 +190,8 @@ function Supplier() {
         {
             key: "rowNumber",
             label: "No.",
-            width: "80px"
+            width: "80px",
+            mobileHidden: true,
         },
         {
             key: "supplierName",
@@ -209,11 +210,13 @@ function Supplier() {
         {
             key: "phone",
             label: "Phone",
+            mobileHidden: true,
             render: row => row.phone || "-"
         },
         {
             key: "email",
             label: "Email",
+            mobileHidden: true,
             render: row => row.email || "-"
         },
         {
@@ -223,9 +226,8 @@ function Supplier() {
                 const active = toBoolean(row.isActive);
 
                 return (
-                    <span className={`badge ${
-                        active ? "bg-success" : "bg-secondary"
-                    }`}>
+                    <span className={`badge ${active ? "bg-success" : "bg-secondary"
+                        }`}>
                         {active ? "Active" : "Inactive"}
                     </span>
                 );
@@ -236,6 +238,7 @@ function Supplier() {
             label: "Action",
             align: "center",
             width: "150px",
+            mobileHidden: true,
             render: row => (
                 <TableActions
                     onEdit={() => handleEdit(row)}
@@ -338,6 +341,9 @@ function Supplier() {
                                         rowKey="supplierId"
                                         defaultPageSize={10}
                                         emptyMessage="No suppliers found."
+                                        expandable={true}
+                                        expandedTitle={(row) => row.supplierName}
+
                                     />
                                 </div>
                             )}

@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { FoodService } from "../../Services/FoodService";
 import "./FoodItem.css";
 import DataTable from "../../components/common/DataTable";
@@ -345,7 +345,8 @@ function FoodItem() {
     };
 
     // Search and filter
-    const filteredItems = items.filter(item => {
+   const filteredItems = useMemo(() => {
+    return items.filter(item => {
         const keyword = search.toLowerCase();
 
         const matchesSearch =
@@ -361,6 +362,7 @@ function FoodItem() {
 
         return matchesSearch && matchesCategory && matchesSupplier;
     });
+}, [items, search, categoryFilter, supplierFilter]);
 
     // Categories available in edit form:
     // Include the current category even if it has been deactivated.
@@ -373,113 +375,88 @@ function FoodItem() {
     );
 
     // Table columns
-    const columns = [
-        {
-            key: "rowNumber",
-            label: "No.",
-            width: "60px"
-        },
-        {
-            key: "imageUrl",
-            label: "Image",
-            align: "center",
-            render: (row) => (
-                row.imageUrl ? (
-                    <img
-                        src={row.imageUrl}
-                        alt={row.foodName}
-                        style={{
-                            width: "55px",
-                            height: "55px",
-                            objectFit: "cover",
-                            borderRadius: "8px"
-                        }}
-                    />
-                ) : (
-                    <span className="text-muted small">
-                        No Image
-                    </span>
-                )
-            )
-        },
-        // {
-        //     key: "code",
-        //     label: "Code",
-        //     render: (row) => (
-        //         <span className="fw-semibold">
-        //             {row.code}
-        //         </span>
-        //     )
-        // },
-        {
-            key: "foodName",
-            label: "Food Name"
-        },
-        {
-            key: "categoryName",
-            label: "Category",
-            render: (row) => row.categoryName || "-"
-        },
-        {
-            key: "supplierName",
-            label: "Supplier",
-            render: (row) => row.supplierName || "-"
-        },
-        {
-            key: "unit",
-            label: "Unit"
-        },
-        {
-            key: "costPrice",
-            label: "Cost Price",
-            align: "right",
-            render: (row) => formatCurrency(row.costPrice)
-        },
-        {
-            key: "sellingPrice",
-            label: "Selling Price",
-            align: "right",
-            render: (row) => (
-                <span className="fw-semibold">
-                    {formatCurrency(row.sellingPrice)}
-                </span>
-            )
-        },
-        {
-            key: "minimumStock",
-            label: "Min. Stock",
-            align: "center"
-        },
-        {
-            key: "isActive",
-            label: "Status",
-            align: "center",
-            render: (row) => {
-                const active = toBoolean(row.isActive);
+  const columns = [
+    {
+        key: "rowNumber",
+        label: "No.",
+        width: "60px",
+        mobileHidden: true
+    },
+    {
+        key: "foodName",
+        label: "Food Name"
+    },
+    {
+        key: "categoryName",
+        label: "Category",
+        render: (row) => row.categoryName || "-"
+    },
+    {
+        key: "supplierName",
+        label: "Supplier",
+        mobileHidden: true,
+        render: (row) => row.supplierName || "-"
+    },
+    {
+        key: "unit",
+        label: "Unit",
+        mobileHidden: true
+    },
+    {
+        key: "costPrice",
+        label: "Cost Price",
+        mobileHidden: true,
+        align: "right",
+        render: (row) => formatCurrency(row.costPrice)
+    },
+    {
+        key: "sellingPrice",
+        label: "Selling Price",
+        mobileHidden: true,
+        align: "right",
+        render: (row) => (
+            <span className="fw-semibold">
+                {formatCurrency(row.sellingPrice)}
+            </span>
+        )
+    },
+    {
+        key: "minimumStock",
+        label: "Min. Stock",
+        mobileHidden: true,
+        align: "center"
+    },
+    {
+        key: "isActive",
+        label: "Status",
+        mobileHidden: true,
+        align: "center",
+        render: (row) => {
+            const active = toBoolean(row.isActive);
 
-                return (
-                    <span
-                        className={`badge ${active ? "bg-success" : "bg-secondary"
-                            }`}
-                    >
-                        {active ? "Active" : "Inactive"}
-                    </span>
-                );
-            }
-        },
-        {
-            key: "actions",
-            label: "Action",
-            align: "center",
-            width: "120px",
-            render: (row) => (
-                <TableActions
-                    onEdit={() => handleEdit(row)}
-                    onDelete={() => handleDelete(row)}
-                />
-            )
+            return (
+                <span className={`badge ${
+                    active ? "bg-success" : "bg-secondary"
+                }`}>
+                    {active ? "Active" : "Inactive"}
+                </span>
+            );
         }
-    ];
+    },
+    {
+        key: "actions",
+        label: "Action",
+        mobileHidden: true,
+        align: "center",
+        width: "120px",
+        render: (row) => (
+            <TableActions
+                onEdit={() => handleEdit(row)}
+                onDelete={() => handleDelete(row)}
+            />
+        )
+    }
+];
 
     return (
         <div className="page-container">
@@ -629,6 +606,8 @@ function FoodItem() {
                                         rowKey="foodItemId"
                                         defaultPageSize={10}
                                         emptyMessage="No food items found."
+                                        expandable={true}
+                                        expandedTitle={(row) => row.foodName}
                                     />
 
                                 </div>

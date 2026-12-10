@@ -434,6 +434,7 @@ const SalesHistory = () => {
         {
             key: "orderType",
             label: "Order Type",
+            mobileHidden: true,
             render: (row) => (
                 row.orderType === "PRE_ORDER"
                     ? "Pre-Order"
@@ -443,6 +444,7 @@ const SalesHistory = () => {
         {
             key: "collectionDate",
             label: "Collection Date",
+
             render: (row) => (
                 row.collectionDate
                     ? new Date(row.collectionDate).toLocaleString("en-MY")
@@ -453,24 +455,28 @@ const SalesHistory = () => {
             key: "totalAmount",
             label: "Total",
             align: "right",
+            mobileHidden: true,
             render: (row) => currency(row.totalAmount)
         },
         {
             key: "depositAmount",
             label: "Deposit",
             align: "right",
+            mobileHidden: true,
             render: (row) => currency(row.depositAmount)
         },
         {
             key: "discountAmount",
             label: "Discount",
             align: "right",
+            mobileHidden: true,
             render: (row) => currency(row.discountAmount)
         },
         {
             key: "balanceAmount",
             label: "Balance",
             align: "right",
+            mobileHidden: true,
             render: (row) => (
                 <span className="fw-semibold">
                     {currency(row.balanceAmount)}
@@ -480,6 +486,7 @@ const SalesHistory = () => {
         {
             key: "orderStatus",
             label: "Status",
+            
             render: (row) => (
                 <span className={`badge ${statusClass(row.orderStatus)}`}>
                     {row.orderStatus}
@@ -489,6 +496,7 @@ const SalesHistory = () => {
         {
             key: "paymentStatus",
             label: "Payment",
+            mobileHidden: true,
             render: (row) => (
                 <span className={`badge ${paymentClass(row.paymentStatus)}`}>
                     {row.paymentStatus}
@@ -500,6 +508,7 @@ const SalesHistory = () => {
             label: "Action",
             align: "center",
             width: "100px",
+            mobileHidden: true,
             render: (row) => (
                 <TableActions
                     onView={() => openOrder(row)}
@@ -646,6 +655,8 @@ const SalesHistory = () => {
                                         rowKey="salesOrderId"
                                         defaultPageSize={10}
                                         emptyMessage="No sales orders found."
+                                        expandable={true}
+                                        expandedTitle={(row) => row.orderNo}
                                     />
 
                                 </div>

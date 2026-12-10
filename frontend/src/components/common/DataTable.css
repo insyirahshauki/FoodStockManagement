@@ -1,0 +1,43 @@
+.expanded-detail-row {
+    background-color: #f8f9fa;
+}
+
+.expanded-detail-row td {
+    padding: 16px !important;
+    white-space: normal;
+}
+
+.datatable-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .datatable-container .table-responsive {
+        overflow-x: auto;
+    }
+
+    .expanded-detail-row .row {
+        row-gap: 12px;
+    }
+}
+.expanded-detail-row {
+    background-color: #f8f9fa;
+}
+
+.expanded-detail-row td {
+    padding: 12px !important;
+    white-space: normal !important;
+}
+
+@media (max-width: 767.98px) {
+    .datatable-container {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .expanded-detail-row .row {
+        row-gap: 12px;
+    }
+}

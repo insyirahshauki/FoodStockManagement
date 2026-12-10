@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { FoodService } from "../../Services/FoodService";
 import "./FoodCategory.css";
 import DataTable from "../../components/common/DataTable";
@@ -190,7 +190,8 @@ function FoodCategory() {
         {
             key: "rowNumber",
             label: "No.",
-            width: "80px"
+            width: "80px",
+            mobileHidden: true,
         },
         {
             key: "categoryName",
@@ -209,6 +210,7 @@ function FoodCategory() {
         {
             key: "isActive",
             label: "Status",
+            mobileHidden: true,
             render: (row) => {
                 const active = toBoolean(row.isActive);
 
@@ -224,6 +226,7 @@ function FoodCategory() {
             label: "Action",
             align: "center",
             width: "150px",
+             mobileHidden: true,
             render: (row) => (
                 <TableActions
                     onEdit={() => handleEdit(row)}
@@ -329,6 +332,8 @@ function FoodCategory() {
                                         rowKey="categoryId"
                                         defaultPageSize={10}
                                         emptyMessage="No categories found."
+                                        expandable={true}
+                                        expandedTitle={(row) => row.categoryName}
                                     />
                                 </div>
                             )}
