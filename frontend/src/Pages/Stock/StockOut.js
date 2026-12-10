@@ -12,7 +12,6 @@ const StockOut = () => {
     //const [referenceNo, setReferenceNo] = useState("");
     const [notes, setNotes] = useState("");
 
-    const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const [successResult, setSuccessResult] = useState(null);
@@ -38,19 +37,6 @@ const StockOut = () => {
         if (!quantity || Number(quantity) <= 0) return stockAvailable;
         return Math.max(0, stockAvailable - Number(quantity));
     }, [quantity, stockAvailable]);
-
-    const handleFoodItemChange = (e) => {
-        const foodItemId = Number(e.target.value);
-
-        const item = foodItems.find(
-            food => food.foodItemId === foodItemId
-        );
-
-        setSelectedFoodItem(item || null);
-        setQuantity("");
-        setSuccessResult(null);
-        setError("");
-    };
 
     const resetForm = () => {
         setSelectedFoodItem(null);
