@@ -12,7 +12,7 @@ const StockIn = () => {
     const [categories, setCategories] = useState([]);
 
     const [categoryId, setCategoryId] = useState("");
-    const [foodItemId, setFoodItemId] = useState("");
+    // const [foodItemId, setFoodItemId] = useState("");
 
     const filteredFoodItems = foodItems.filter(
         item => Number(item.categoryId) === Number(categoryId)
@@ -167,7 +167,11 @@ const StockIn = () => {
                                             value={categoryId}
                                             onChange={(e) => {
                                                 setCategoryId(e.target.value);
-                                                setFoodItemId("");
+
+                                                setForm(prev => ({
+                                                    ...prev,
+                                                    foodItemId: ""
+                                                }));
                                             }}
                                         >
                                             <option value="">Select Category</option>
@@ -187,14 +191,23 @@ const StockIn = () => {
 
                                         <select
                                             className="form-select"
-                                            value={foodItemId}
-                                            onChange={(e) => setFoodItemId(e.target.value)}
+                                            value={form.foodItemId}
+                                            onChange={(e) =>
+                                                setForm(prev => ({
+                                                    ...prev,
+                                                    foodItemId: e.target.value
+                                                }))
+                                            }
                                             disabled={!categoryId}
+                                            required
                                         >
                                             <option value="">Select Food Item</option>
 
                                             {filteredFoodItems.map(item => (
-                                                <option key={item.foodItemId} value={item.foodItemId}>
+                                                <option
+                                                    key={item.foodItemId}
+                                                    value={item.foodItemId}
+                                                >
                                                     {item.foodName} / {item.unit}
                                                 </option>
                                             ))}
