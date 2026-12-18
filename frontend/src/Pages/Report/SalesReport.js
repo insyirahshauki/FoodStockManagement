@@ -137,9 +137,7 @@ function SalesReport() {
                 setFoodItems(
                     (foodData || []).filter(x => x.isActive !== false)
                 );
-console.log("Food Items:", foodData);
-console.log("First Food Item:", foodData?.[0]);
-console.log("Selected Category:", categoryId);
+
             } catch (err) {
                 console.error("Failed to load sales report filters:", err);
             }
