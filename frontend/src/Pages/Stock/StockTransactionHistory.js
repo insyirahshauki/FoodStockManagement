@@ -51,9 +51,7 @@ const StockTransactionHistory = () => {
 
             const matchesSearch = [
                 transaction.foodName,
-                //transaction.code,
                 transaction.batchNo,
-                //transaction.referenceNo,
                 transaction.notes
             ].some(value =>
                 (value || "").toLowerCase().includes(keyword)
@@ -71,7 +69,6 @@ const StockTransactionHistory = () => {
         const labels = {
             IN: "Stock In",
             OUT: "Stock Out",
-            //  ADJUSTMENT_IN: "Adjustment In",
             ADJUSTMENT_OUT: "Adjustment Out"
         };
 
@@ -82,7 +79,6 @@ const StockTransactionHistory = () => {
         const classes = {
             IN: "transaction-in",
             OUT: "transaction-out",
-            // ADJUSTMENT_IN: "transaction-adjustment-in",
             ADJUSTMENT_OUT: "transaction-adjustment-out"
         };
 
@@ -111,10 +107,14 @@ const StockTransactionHistory = () => {
             label: "Food Item",
             render: (row) => (
                 <div>
-                    <strong>{row.foodName}</strong>
-
-              
+                    <div>
+                        {row.foodName}
+                    </div>
+                    <small className="text-muted">
+                        {row.categoryName}
+                    </small>
                 </div>
+   
             )
         },
         {
@@ -145,11 +145,6 @@ const StockTransactionHistory = () => {
                 </span>
             )
         },
-        // {
-        //     key: "referenceNo",
-        //     label: "Reference No.",
-        //     render: (row) => row.referenceNo || "-"
-        // },
         {
             key: "notes",
             label: "Notes",
@@ -269,7 +264,6 @@ const StockTransactionHistory = () => {
                                     <option value="ALL">All Transactions</option>
                                     <option value="IN">Stock In</option>
                                     <option value="OUT">Stock Out</option>
-                                    {/* <option value="ADJUSTMENT_IN">Adjustment In</option> */}
                                     <option value="ADJUSTMENT_OUT">Adjustment Out</option>
                                 </select>
 

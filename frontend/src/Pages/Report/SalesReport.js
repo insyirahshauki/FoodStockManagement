@@ -137,7 +137,9 @@ function SalesReport() {
                 setFoodItems(
                     (foodData || []).filter(x => x.isActive !== false)
                 );
-
+console.log("Food Items:", foodData);
+console.log("First Food Item:", foodData?.[0]);
+console.log("Selected Category:", categoryId);
             } catch (err) {
                 console.error("Failed to load sales report filters:", err);
             }
@@ -229,7 +231,12 @@ function SalesReport() {
             )
         }
     ];
-
+    const filteredFoodItems = categoryId
+        ? foodItems.filter(item =>
+            String(item.categoryId) === String(categoryId)
+            
+        )
+        : foodItems;
     return (
         <div className="page-container">
 
@@ -423,7 +430,10 @@ function SalesReport() {
                                     <select
                                         className="form-select"
                                         value={categoryId}
-                                        onChange={(e) => setCategoryId(e.target.value)}
+                                        onChange={(e) => {
+                                            setCategoryId(e.target.value);
+                                            setFoodItemId("");
+                                        }}
                                     >
                                         <option value="">All Categories</option>
 
@@ -447,12 +457,12 @@ function SalesReport() {
                                     >
                                         <option value="">All Food Items</option>
 
-                                        {foodItems.map(item => (
+                                        {filteredFoodItems.map(item => (
                                             <option
                                                 key={item.foodItemId}
                                                 value={item.foodItemId}
                                             >
-                                                {item.foodName}
+                                                {item.categoryName} - {item.foodName} ({item.unit})
                                             </option>
                                         ))}
                                     </select>

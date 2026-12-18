@@ -284,6 +284,10 @@ const ExpiredStockAdjustment = () => {
                                         <div className="col-md-12">
                                             <div className="selected-expired-batch">
                                                 <div>
+                                                    <span>Category</span>
+                                                    <strong>{selectedBatch.categoryName}</strong>
+                                                </div>
+                                                <div>
                                                     <span>Food Item</span>
                                                     <strong>{selectedBatch.foodName}</strong>
                                                 </div>

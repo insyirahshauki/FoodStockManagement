@@ -85,18 +85,6 @@ const ExpiryManagement = () => {
                 label: "Expiring Soon",
                 className: "expiry-badge-warning"
             },
-            // GOOD_STOCK: {
-            //     label: "Good Stock",
-            //     className: "expiry-badge-good"
-            // },
-            // NO_EXPIRY_DATE: {
-            //     label: "No Expiry Date",
-            //     className: "expiry-badge-neutral"
-            // },
-            // OUT_OF_STOCK: {
-            //     label: "Out of Stock",
-            //     className: "expiry-badge-empty"
-            // }
         };
 
         const config = statusConfig[status] || {
@@ -271,31 +259,9 @@ const ExpiryManagement = () => {
                             </div>
                         </div>
 
-                        {/* <div className="col-12 col-sm-6 col-xl-3">
-                            <div className="expiry-summary-card">
-                                <div className="expiry-summary-icon bg-success-subtle text-success">
-                                    <i className="bi bi-check-circle"></i>
-                                </div>
-                                <div>
-                                    <span>Good Stock</span>
-                                    <h4>{summary.goodStock}</h4>
-                                </div>
-                            </div>
-                        </div> */}
-
                     </div>
 
                     {/* Additional Summary */}
-                    {/* <div className="expiry-additional-summary mb-4">
-                        <span>
-                            No Expiry Date: <strong>{summary.noExpiryDate}</strong>
-                        </span>
-
-                        <span>
-                            Out of Stock: <strong>{summary.outOfStock}</strong>
-                        </span>
-                    </div> */}
-
                     {/* Main Table */}
                         <div className="card">
                         <div className="card-body">
@@ -322,9 +288,6 @@ const ExpiryManagement = () => {
                                     <option value="ALL">All Status</option>
                                     <option value="EXPIRED">Expired</option>
                                     <option value="EXPIRING_SOON">Expiring Soon</option>
-                                    {/* <option value="GOOD_STOCK">Good Stock</option>
-                                    <option value="NO_EXPIRY_DATE">No Expiry Date</option>
-                                    <option value="OUT_OF_STOCK">Out of Stock</option> */}
                                 </select>
                             </div>
                         </div>
@@ -346,11 +309,8 @@ const ExpiryManagement = () => {
                                     emptyMessage="No stock batches found."
                                     className="expiry-table mb-0"
                                 />
-
                             </div>
                         )}
-
-
                         </div>
                     </div>
                   

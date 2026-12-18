@@ -115,11 +115,12 @@ const StockTransaction = () => {
             label: "Product",
             render: (row) => (
                 <div>
-                    <div className="fw-semibold">
-                        {row.categoryName} - {row.foodName}
+                    <div>
+                        {row.foodName}
                     </div>
-
-              
+                    <small className="text-muted">
+                        {row.categoryName}
+                    </small>
                 </div>
             )
         },
